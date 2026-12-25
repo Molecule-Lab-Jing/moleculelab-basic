@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About and methods · MoleculeLab AI</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#0e1726;--mute:#5b6878;--line:#d3dce8;--acc:#2540ff;--acc2:#00a3b8;--accbg:rgba(37,64,255,.08);--warn:#8a5a00;--warnbg:#fff4dc;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1319;--panel:#161e28;--ink:#e8eef6;--mute:#93a1b2;--line:#2a3745;--acc:#7c93ff;--acc2:#3fd0e3;--accbg:rgba(124,147,255,.12);--warn:#f1c36b;--warnbg:#2e2412;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+header{display:flex;align-items:center;gap:16px;padding:14px 28px;background:var(--panel);border-bottom:1px solid var(--line)}
+header a{color:var(--mute);text-decoration:none;font:600 15px ui-monospace,Consolas,monospace}
+header span{flex:1;color:var(--acc);font-weight:600}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mute);padding:5px 12px;font:inherit;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--panel)}
+main{max-width:1100px;margin:0 auto;padding:26px 22px 60px}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1;min-width:230px;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px}
+.search select,.ctr select{padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit}
+.ctr select{padding:6px 8px;border-radius:8px}
+.fb{display:inline-flex;align-items:center;padding:0 16px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;font-size:14px}
+.go,.sm{border:0;border-radius:10px;background:var(--acc);color:var(--panel);font:inherit;font-weight:600;cursor:pointer}
+.go{padding:0 26px;height:48px}.sm{padding:6px 14px;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#msg{margin:14px 0;color:var(--mute)}#msg.err{color:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.card h3{margin:0 0 8px;font-size:15px}
+.head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.head h2{margin:0;font-size:26px;font-weight:600}
+.mono{font:13px ui-monospace,Consolas,monospace;color:var(--mute);word-break:break-all}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.warn{background:var(--warnbg);color:var(--warn);padding:9px 12px;border-radius:8px;font-size:14px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.pc{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:14px;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.pc:hover{border-color:var(--acc)}.pc b{font-size:15px}.pc span{color:var(--mute);font-size:13.5px}
+.pc em{font-style:normal;color:var(--acc);font-size:13px;font-family:ui-monospace,Consolas,monospace}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 12px;border-radius:99px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+table{width:100%;border-collapse:collapse}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mute)}td:nth-child(2),td:nth-child(3){text-align:right}
+.ok{color:var(--acc2);font-weight:600}.no{color:var(--bad);font-weight:600}
+.ctr{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px}
+.lit ul{list-style:none;padding:0;margin:10px 0 0}.lit li{padding:10px 0;border-bottom:1px solid var(--line)}
+.lit li a{font-weight:600;color:var(--acc);text-decoration:none}.lit li a:hover{text-decoration:underline}
+.bar{display:flex;gap:8px;margin-top:10px}
+.cand{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+header nav{flex:1;display:flex;gap:4px;overflow-x:auto}header nav a,header nav i{padding:6px 12px;border-radius:6px;color:var(--mute);white-space:nowrap;font:500 14px system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-decoration:none;font-style:normal}header nav a:hover{color:var(--acc)}header nav a.on{background:var(--accbg);color:var(--acc);font-weight:600}header nav i{opacity:.5}
+a.chip{text-decoration:none;display:inline-block}
+.ib{position:relative;flex:1;min-width:230px;display:flex}.ib input{width:100%;padding-right:38px}
+.x{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--line);color:var(--mute);width:22px;height:22px;border-radius:50%;cursor:pointer;line-height:1;font-size:15px;padding:0}
+.ib input:placeholder-shown+.x{display:none}
+#ty{display:none}
+button.fb{font:inherit;font-size:14px}
+.sm.o{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.tl td,.tl th{text-align:left!important}
+.ov{position:fixed;inset:0;background:rgba(10,18,28,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}.ov[hidden]{display:none}
+.dg{background:var(--panel);color:var(--ink);border-radius:14px;padding:16px;width:min(780px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dg .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+#edt{width:100%;height:min(440px,58vh);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.x2{border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;line-height:1}
+@media (max-width:760px){header{padding:12px 16px;flex-wrap:wrap;gap:8px 12px}header nav{order:3;flex:0 0 100%;flex-wrap:wrap}main{padding:20px 14px 50px}}
+/* English-only draft: Chinese switch hidden (see ZH_UI in the script) */
+.lang{display:none!important}
+.bkp{margin:8px 0 0}.bkp button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="index.html">MoleculeLab AI</a><nav id="nav"></nav></header>
+<main>
+<p class="bkp"><button type="button" id="bkb">← Back</button></p>
+
+<h1 style="margin:0 0 6px;font-size:28px">About and methods</h1>
+<p class="note" style="margin:0 0 6px">What this site is, how its numbers are produced, where the data come from, and what it cannot do.</p>
+
+<div class="card"><h3>What MoleculeLab AI is</h3>
+<p>A chemistry workbench that runs in your browser. There is no server and no account. Structures are drawn and properties are calculated on your own computer with RDKit; lookups go directly from your browser to public databases (PubChem, PubMed, Open Targets, ChEMBL). Molecules you save are kept in this browser only.</p>
+<p>It is a reference and exploration tool for learning and for first-pass comparison. It is not a replacement for primary literature, a safety data sheet, or professional judgement.</p></div>
+
+<div class="card"><h3>Principles</h3>
+<ul>
+<li>Every number or statement carries its source and method, so you can check it.</li>
+<li>A molecular formula does not identify a unique structure. When a formula matches several molecules, the site asks you to choose.</li>
+<li>Where a property does not apply (for example logP for a salt, an inorganic compound or a metal), the site says “not applicable” and does not show a number.</li>
+<li>The 3D view is a computed conformer, not an experimental structure.</li>
+<li>No value is invented. Where data are missing, the site says so. Nothing on the site is called an “AI prediction” unless a validated model stands behind it. The only model estimate so far is aqueous solubility, shown on the Molecular Properties page together with its error on held-out data.</li></ul></div>
+
+<div class="card"><h3>The pages</h3>
+<ul>
+<li><b>Molecular Exploration</b>: look up a molecule by name, formula, SMILES, file or by drawing it; 2D and 3D views; computed properties; functional groups; similar molecules from PubChem, re-ranked locally.</li>
+<li><b>Molecular Properties</b>: what each property means, experimental values with their sources where PubChem has them, and related papers from PubMed.</li>
+<li><b>Reactions and Synthesis</b>: a reaction encyclopedia, common reactions and formal rule-based transformations of a molecule, and textbook-style disconnection ideas. It does not predict reaction outcomes or plan routes.</li>
+<li><b>Molecular Screening</b>: from a disease to a protein target, the known active molecules measured against it, structure and property filters, and a comparison with your own candidate. It does not generate molecules, predict activity or propose synthesis routes.</li>
+<li><b>Functional Molecules</b>: a reference of small molecules chemists use as tools, in ten categories: solvents (62, with ICH Q3C classes and limits), catalysts and ligands, reagents, protecting groups, acids, bases and buffers, indicators, fragment-likeness rules and ligand efficiency, covalent warheads, salt counterions, and mutagenic impurity limits from ICH M7. One search box covers every category, and each structure card links to the Molecular Properties and Molecular Exploration pages and can be saved to My Molecules. Some categories are still partial, and every card says where its facts come from.</li>
+<li><b>My Molecules</b>: your saved molecules, with notes, tags, comparison and export.</li></ul></div>
+
+<div class="card"><h3>Basic and Professional modes</h3>
+<p>The switch at the top right of every page chooses how much of the site you see. <b>Basic</b> shows the three core pages (Molecular Exploration, Molecular Properties, Reactions and Synthesis) and My Molecules, with a guided tour for first-time visitors. <b>Professional</b> adds Molecular Screening and Functional Molecules and hides the tour button. The choice is stored in this browser only.</p></div>
+
+<div class="card"><h3>Data sources and licences</h3>
+<div style="overflow-x:auto"><table class="tl"><thead><tr><th>Source</th><th>Used for</th><th>Licence or terms</th></tr></thead><tbody>
+<tr><td><a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubChem</a> (NCBI)</td><td>Names, identifiers, database properties, experimental values, similar molecules</td><td>Records come from many contributors; see PubChem’s data usage policies. PubChem asks scripts to stay under 5 requests per second.</td></tr>
+<tr><td><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a> (NCBI E-utilities)</td><td>Related papers (titles, authors, journals, links)</td><td>NCBI usage guidelines. Abstracts are used only to count term mentions and are not reproduced.</td></tr>
+<tr><td><a href="https://www.ebi.ac.uk/chembl/" target="_blank" rel="noopener">ChEMBL</a> (EMBL-EBI)</td><td>Measured activities, drugs and their mechanisms</td><td>CC BY-SA 3.0: attribution and share-alike. The site does not store ChEMBL data; it queries them live. Cite Zdrazil et al., <i>Nucleic Acids Res</i> 2024;52:D1180–D1192.</td></tr>
+<tr><td><a href="https://platform.opentargets.org" target="_blank" rel="noopener">Open Targets Platform</a></td><td>Disease–target associations</td><td>Platform data CC0 1.0; each source it integrates keeps its own licence. Licences for ChEMBL and Open Targets were checked on the providers’ pages on 2026-12-14.</td></tr>
+<tr><td><a href="https://www.rdkit.org" target="_blank" rel="noopener">RDKit</a> (MinimalLib 2025.03.3)</td><td>Structures, descriptors, fingerprints, substructure matching, reaction transforms</td><td>BSD licence (3-clause), per the project’s repository, checked 2026-12-15. Runs in your browser.</td></tr>
+<tr><td>3Dmol.js 2.0.1, OpenChemLib</td><td>3D viewer, structure editor</td><td>Loaded in your browser. 3Dmol.js is listed as BSD-3-Clause and the OpenChemLib JavaScript port as BSD-3-Clause, checked against their project pages on 2026-12-15. The exact versions loaded here were not compared one by one, and the upstream Java library was not checked. Please cite N. Rego and D. Koes, <i>Bioinformatics</i> 2015, 31, 1322–1324, if you use the 3D viewer in published work.</td></tr>
+<tr><td><a href="https://github.com/epam/ketcher" target="_blank" rel="noopener">Ketcher</a> 3.21.0 (EPAM)</td><td>Structure drawing window on the Molecular Exploration page</td><td>Apache License 2.0. The licence text is kept with the files and Ketcher is used unmodified. It is loaded from this site and runs in your browser. The Molecular Properties and Reactions pages still use OpenChemLib for drawing.</td></tr>
+<tr><td>Lavis and Raines, <i>ACS Chem. Biol.</i> 2008, 3, 142–155 (<a href="https://doi.org/10.1021/cb700248m" target="_blank" rel="noopener">DOI</a>)</td><td>Absorption and emission maxima, extinction coefficients and quantum yields of fluorescent dyes on the Functional Molecules page</td><td>Published review (author manuscript in PubMed Central); numbers cited with their conditions, no text or tables copied</td></tr>
+<tr><td>van Leeuwen, Kamer and Reek, <i>Pure Appl. Chem.</i> 1999, 71, 1443–1452 (<a href="https://doi.org/10.1351/pac199971081443" target="_blank" rel="noopener">DOI</a>)</td><td>Calculated natural bite angles and flexibility ranges of bidentate phosphines on the Functional Molecules page</td><td>Published paper (© IUPAC); numbers cited with the table they come from, no text or tables copied. Values differ between its tables, so the page shows them as ranges</td></tr>
+<tr><td>Ballatore, Huryn and Smith, <i>ChemMedChem</i> 2013, 8, 385–395 (<a href="https://doi.org/10.1002/cmdc.201200585" target="_blank" rel="noopener">DOI</a>)</td><td>Approximate pKa values of carboxylic acid replacements on the Functional Molecules page</td><td>Published review (author manuscript in PubMed Central); values cited from its text, no text or tables copied</td></tr>
+<tr><td>Troup, Fallan and Baud, <i>Explor. Target. Antitumor Ther.</i> 2020, 1, 273–312; Sheyi et al., <i>Pharmaceutics</i> 2022, 14, 396; Balamkundu and Liu, <i>Biomedicines</i> 2023, 11, 3080; Jin et al., <i>Pharmacol. Ther.</i> 2021, 229, 107917</td><td>PROTAC linker motif frequencies, ADC linker classes and the table of approved ADCs on the Functional Molecules page</td><td>Published open-access reviews; numbers and classes cited with the source, no text or figures copied. The approved-drug table stops at December 2020</td></tr>
+<tr><td>Royal Swedish Academy of Sciences, Scientific Background on the Nobel Prize in Chemistry 2021 and Advanced Information on the Nobel Prize in Chemistry 2005</td><td>Organocatalysts and Grubbs metathesis catalysts on the Functional Molecules page</td><td>Published background documents; reactions, years and authors cited, no text or figures copied</td></tr>
+<tr><td>Mu, Gao, Zhang, Kong, Zhang, Ma, Sun and Lv, <i>Research Progress on Deep Eutectic Solvents and Recent Applications</i>, Processes 2023, 11, 1986 (CC BY; the page metadata lists version 3.0) (<a href="https://doi.org/10.3390/pr11071986" target="_blank" rel="noopener">DOI</a>)</td><td>Deep eutectic solvent cards (Solvents) on the Functional Molecules page</td><td>Published review; qualitative statements in our own words, no tables or figures copied</td></tr>
+<tr><td>Raczyńska, Gal and Maria, <i>Strong Bases and beyond: The Prominent Contribution of Neutral Push–Pull Organic Molecules towards Superbases in the Gas Phase</i>, Int. J. Mol. Sci. 2024, 25, 5591 (CC BY; the page metadata lists version 3.0) (<a href="https://doi.org/10.3390/ijms25115591" target="_blank" rel="noopener">DOI</a>)</td><td>Neutral organic superbases cards (acids, bases and buffers) on the Functional Molecules page</td><td>Published review; qualitative statements in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Jin, An, Jeon, Kim, Kang and Choi, <i>Sustainable Approaches for the Protection and Deprotection of Functional Groups</i>, Chem. Eur. J. 2025, 31, e202501387 (CC BY 4.0) (<a href="https://doi.org/10.1002/chem.202501387" target="_blank" rel="noopener">DOI</a>)</td><td>Main removal route of eleven protecting groups on the Functional Molecules page</td><td>Published review; the removal routes were compared with it, and no text, tables or figures were copied</td></tr>
+<tr><td>McAulay, Bilsland and Bon, <i>Reactivity of Covalent Fragments and Their Role in Fragment Based Drug Discovery</i>, Pharmaceuticals 2022, 15, 1366 (CC BY 4.0); Jones, <i>Advances in sulfonyl exchange chemical biology: expanding druggable target space</i>, Chem. Sci. 2025, 16, 10119 (CC BY 3.0); Huang, Han, Xiao and Zhou, <i>Covalent Warheads Targeting Cysteine Residue</i>, Molecules 2022, 27, 7728 (CC BY) (<a href="https://doi.org/10.3390/ph15111366" target="_blank" rel="noopener">DOI, McAulay et al.</a> <a href="https://doi.org/10.1039/d5sc02647d" target="_blank" rel="noopener">DOI, Jones</a>)</td><td>Chloroacetamide and sulfonyl fluoride cards on the Functional Molecules page, and the wording of the vinyl sulfonamide, alkynamide and boronic acid cards</td><td>Published reviews; qualitative statements in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Gabko, Kalník and Bella, <i>Oxetanes: formation, reactivity and total syntheses of natural products</i>, Beilstein J. Org. Chem. 2025, 21, 1324–1373 (CC BY 4.0 as stated by the journal) (<a href="https://doi.org/10.3762/bjoc.21.101" target="_blank" rel="noopener">DOI</a>)</td><td>Oxetane card (carbonyl and gem-dimethyl replacements) on the Functional Molecules page</td><td>Published review; qualitative statements in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Quintavalla, Carboni and Lombardo, <i>Recent Advances in Asymmetric Synthesis of Pyrrolidine-Based Organocatalysts and Their Application: A 15-Year Update</i>, Molecules 2023, 28, 2234 (CC BY 4.0) (<a href="https://doi.org/10.3390/molecules28052234" target="_blank" rel="noopener">DOI</a>)</td><td>Prolinamide card (organocatalysts) and the note on C-2 hydrogen-bond donors</td><td>Published review; qualitative statements in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Caballero-García and Goodman, <i>N-Triflylphosphoramides: highly acidic catalysts for asymmetric transformations</i>, Royal Society of Chemistry 2021, article d1ob01708j (CC BY 3.0) (<a href="https://doi.org/10.1039/d1ob01708j" target="_blank" rel="noopener">DOI</a>)</td><td>Chiral Brønsted acid catalyst families on the Functional Molecules page</td><td>Published review; family names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Flecken and Hanf, <i>Eur. J. Inorg. Chem.</i> 2026, e202500564 (Creative Commons Attribution) (<a href="https://doi.org/10.1002/ejic.202500564" target="_blank" rel="noopener">DOI</a>)</td><td>Air-stable nickel(0) precatalyst families on the Functional Molecules page</td><td>Published review; family names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Zhang and Meggers, <i>Chem. Soc. Rev.</i> 2025, article d4cs01043d (CC BY 3.0) (<a href="https://doi.org/10.1039/d4cs01043d" target="_blank" rel="noopener">DOI</a>)</td><td>Chiral-at-metal catalyst classes on the Functional Molecules page</td><td>Published review; class names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Rojo, Riera and Verdaguer, <i>Coord. Chem. Rev.</i> 2023, 489, 215192 (CC BY 4.0) (<a href="https://doi.org/10.1016/j.ccr.2023.215192" target="_blank" rel="noopener">DOI</a>)</td><td>P-stereogenic phosphine ligand families on the Functional Molecules page</td><td>Published review; ligand names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Firsan, Sivakumar and Colacot, <i>Chem. Rev.</i> 2022, 122, 16983–17027 (CC BY 4.0) (<a href="https://doi.org/10.1021/acs.chemrev.2c00204" target="_blank" rel="noopener">DOI</a>)</td><td>Palladium precatalyst families on the Functional Molecules page</td><td>Published review; family names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
+<tr><td>Rahman et al., <i>Chem. Sci.</i> 2023, 14, 5141–5147 (CC BY 3.0); a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7241961/" target="_blank" rel="noopener">PMC7241961</a>); a review in <i>Catalysts</i> 2021, 11, 972</td><td>N-heterocyclic carbene ligands on the Functional Molecules page</td><td>Published papers; four buried-volume values and one electronic parameter quoted with their complexes, no text, tables or figures copied</td></tr>
+<tr><td>Dunkel, <i>Encyclopedia</i> 2022, 2(3), 1225–1236 (CC BY 4.0); Shrestha et al., <i>J. Am. Chem. Soc.</i> 2023, 145, 17497–17514; a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6920508/" target="_blank" rel="noopener">PMC6920508</a>)</td><td>Photoremovable protecting groups on the Functional Molecules page</td><td>Published papers; findings cited in short and qualitative only, no text, tables or figures copied</td></tr>
+<tr><td>Marcon, Haag and König, <i>Beilstein J. Org. Chem.</i> 2025, 21, 1808–1853 (open access), and a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10180172/" target="_blank" rel="noopener">PMC10180172</a>)</td><td>Photoswitches on the Functional Molecules page</td><td>Published papers; findings cited in short and qualitative only, no text, tables or figures copied</td></tr>
+<tr><td>Venrooij, de Bondt and Bonger, <i>Top. Curr. Chem.</i> 2024, 382, 24 (CC BY 4.0), and a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8291219/" target="_blank" rel="noopener">PMC8291219</a>)</td><td>Bioorthogonal reactions on the Functional Molecules page</td><td>Published papers; findings cited in short, two example rate constants quoted with their conditions, no text, tables or figures copied</td></tr>
+<tr><td>Review of amide bond bioisosteres, <i>J. Med. Chem.</i> 2020, 63, 12290–12358 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7666045/" target="_blank" rel="noopener">PMC7666045</a>, author manuscript)</td><td>Amide replacements on the Functional Molecules page</td><td>Published paper; only qualitative statements from its summary table, no text, tables or figures copied</td></tr>
+<tr><td>Stepan et al., <i>J. Med. Chem.</i> 2012, 55, 3414–3424, and open-access reviews in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10301682/" target="_blank" rel="noopener">PMC10301682</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8152580/" target="_blank" rel="noopener">PMC8152580</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9756297/" target="_blank" rel="noopener">PMC9756297</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9396667/" target="_blank" rel="noopener">PMC9396667</a>)</td><td>Phenyl ring replacements, and palladium precatalyst classes on the Functional Molecules page</td><td>Published papers; findings cited in short, no text, tables or figures copied</td></tr>
+<tr><td>Chem. Soc. Rev. 2021, 50, 9794–9816 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8410685/" target="_blank" rel="noopener">PMC8410685</a>); Wikipedia pages Cyanine, Cy5 and Black Hole Quencher 1; supplier pages from AAT Bioquest, Stratech and Eurofins Genomics</td><td>Cyanine dyes and dark quenchers on the Functional Molecules page</td><td>Values shown as ranges with a note that sources disagree; no text, tables or figures copied. Wikipedia text is CC BY-SA</td></tr>
+<tr><td>FDA guidances: <i>Recommended Acceptable Intake Limits for Nitrosamine Drug Substance-Related Impurities (NDSRIs)</i> (August 2023) and <i>Control of Nitrosamine Impurities in Human Drugs</i> (Revision 2, September 2024); ICH M7 nitrosamine addendum work plan (July 2026); MHRA nitrosamines page</td><td>Nitrosamine acceptable intakes on the Functional Molecules page</td><td>US government documents and public pages; limits stated with the source and date, no text or tables copied</td></tr>
+<tr><td><i>Sensors</i> 2016, 16, 1488; <i>Materials</i> 2021, 14, 3019; <i>PLoS ONE</i> 2013, 8, e67902; <i>BioEssays</i> 2012, 34, 341 (tables in PubMed Central)</td><td>Fluorescent proteins table on the Functional Molecules page</td><td>Only values that agree between at least two tables; no text or tables copied</td></tr>
+<tr><td><a href="https://ema.europa.eu/documents/regulatory-procedural-guideline/ich-guideline-q3c-r8-impurities-guideline-residual-solvents-step-5_en.pdf" target="_blank" rel="noopener">ICH Q3C residual solvents guideline</a> (values read from R8, as published by EMA; R9 is current)</td><td>Solvent classes, permitted daily exposures and limits on the Functional Molecules page</td><td>Published guideline text; the lists were read from the text and should be checked against the current version before regulatory use</td></tr>
+<tr><td>Huuskonen solubility set (as distributed with RDKit)</td><td>Training and testing the aqueous solubility model (1025 and 257 compounds)</td><td>Huuskonen, <i>J. Chem. Inf. Comput. Sci.</i> 2000, 40, 773. RDKit’s data notes say the files come from the Huuskonen dataset and give no separate terms for the data itself. Whether the data may be reused commercially has not been established.</td></tr>
+<tr><td><a href="https://www.pmda.go.jp/files/000252107.pdf" target="_blank" rel="noopener">ICH M7(R2)</a> and its addendum</td><td>Mutagenic impurity classes, default limit and the compound-specific limits on the Functional Molecules page</td><td>ICH’s notice allows reproduction and incorporation into other works if ICH’s copyright is acknowledged. The text was read from two official copies (PMDA and FDA) and the numbers agreed. Check the current ICH text before regulatory use.</td></tr>
+<tr><td>Kirsch et al., <i>Molecules</i> 2019, 24, 4309 (<a href="https://doi.org/10.3390/molecules24234309" target="_blank" rel="noopener">DOI</a>)</td><td>Rule of Three limits, ligand efficiency formulas and fragment strategies</td><td>Open access, CC BY 4.0.</td></tr>
+<tr><td>Lipinski et al., <i>Adv Drug Deliv Rev</i> 2001, 46, 3 (<a href="https://doi.org/10.1016/s0169-409x(00)00129-0" target="_blank" rel="noopener">DOI</a>); Veber et al., <i>J Med Chem</i> 2002, 45, 2615 (<a href="https://doi.org/10.1021/jm020017n" target="_blank" rel="noopener">DOI</a>); Congreve et al., <i>Drug Discov Today</i> 2003, 8, 876 (<a href="https://doi.org/10.1016/s1359-6446(03)02831-9" target="_blank" rel="noopener">DOI</a>); Wager et al., <i>ACS Chem Neurosci</i> 2010, 1, 435 (<a href="https://doi.org/10.1021/cn100008c" target="_blank" rel="noopener">DOI</a>)</td><td>Property limits offered by the screening guide on the Molecular Screening page</td><td>Only the numerical limits are used, each shown next to its citation. The titles and abstracts were checked in PubMed; the rule-of-three numbers were checked against a review that quotes the original. No text or tables copied.</td></tr>
+<tr><td>Gupta et al., <i>Molecules</i> 2018, 23, 1719 (<a href="https://doi.org/10.3390/molecules23071719" target="_blank" rel="noopener">DOI</a>)</td><td>Names and qualitative notes on salt counterions</td><td>Open access, CC BY 4.0. No numbers from other salt surveys are reproduced.</td></tr>
+<tr><td>Reference tables and reviews on the Functional Molecules page</td><td>pKa values, indicator ranges, phosphine cone angles, covalent warhead classes, reagent safety notes</td><td>Each category lists its sources under “Sources and methods”. Values are facts taken from published tables and reviews. Several come through teaching sites, and their reuse terms have not been checked. Cards marked “Reference check pending” are summaries from standard knowledge that still need checking against a textbook.</td></tr>
+<tr><td>Klein, <i>Organic Chemistry</i>, 3rd edition</td><td>Chapter and page references for reaction overviews</td><td>Reference only. The overview text on the site is written for this project, not copied from the book.</td></tr>
+</tbody></table></div>
+<p class="note">Check each provider’s terms before reusing data from this site elsewhere.</p></div>
+
+<div class="card"><h3>Known limitations</h3>
+<ul>
+<li>On the Functional Molecules page, cards marked “Reference check pending” are summaries from standard knowledge that have not yet been checked page by page against a textbook. The mutagenic impurity limits follow ICH M7(R2) and may be revised.</li>
+<li>Computed properties (RDKit) are estimates from structure. They are not measurements and can differ from database values.</li>
+<li>Reaction overviews are drafts checked against the textbook by script, not yet reviewed by an expert; about 45 reaction entries are not covered by the textbook used.</li>
+<li>Formal transformations are generic rules without stereochemistry; they show what a rule gives, not what will happen in a flask.</li>
+<li>Ranking papers by how often a name appears in the title and abstract is a heuristic. It can favour papers that merely mention a term.</li>
+<li>Potency values in the design page come from many papers with different assays and are not strictly comparable. Some are data-entry errors; read the source.</li>
+<li>Similarity and property filters describe structure. They say nothing certain about activity, safety or efficacy.</li></ul></div>
+
+<div class="card"><h3>About the project</h3>
+<p>MoleculeLab AI is an independent project that is still being built. © 2026 MoleculeLab AI. All rights reserved. You are welcome to use the site, but its code and content may not be copied, modified or redistributed without permission. Third-party libraries and data keep their own licences, listed above. See also the <a href="terms.html">terms of use</a>.</p>
+<p class="note">Do not use this site for clinical, safety or regulatory decisions.</p></div>
+</main>
+<script>
+(function(){var N=[['explorer.html','Molecular Exploration'],['property.html','Molecular Properties'],['reaction.html','Reactions &amp; Synthesis'],['design.html','Molecular Screening'],['functional.html','Functional Molecules'],['library.html','My Molecules']];
+document.getElementById('nav').innerHTML=N.map(function(n){return !n[0]?'<i title="Coming soon">'+n[1]+'</i>':'<a href="'+n[0]+'">'+n[1]+'</a>'}).join('')})();
+</script>
+<script>(function(){var b=document.getElementById('bkb');if(b)b.onclick=function(){if(history.length>1)history.back();else location.href='index.html'}})()</script>
+<script src="site.js"></script>
+</body>
+</html>
