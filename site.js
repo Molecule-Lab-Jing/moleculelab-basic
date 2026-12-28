@@ -1,4 +1,4 @@
-/* MoleculeLab AI: shared script. Basic/Professional mode switch and the spotlight tour. No data leaves the browser. */
+/* MoleculeLab AI: shared script. Basic/Professional mode switch and the spotlight tour. Nothing leaves the browser except what a page itself requests from the services named in About, and a feedback message that the visitor chooses to send. */
 /* Public edition: index.html?edition=public opens English, Basic mode with the mode and language switches hidden (for sharing a link to the three basic tools). It lasts for this browser tab only; ?edition=full turns it off. */
 (function () {
   var ed = null;
@@ -251,4 +251,56 @@
     var mo = new MutationObserver(function () { later(); }); mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     var sw0 = sweep; sweep = function () { sw0(); mo.takeRecords(); };
   })();
+})();
+
+/* Feedback box (bottom right). Sends only when the visitor presses Send: the message, the optional contact address, the page name and the interface language go through Web3Forms (web3forms.com) to the project mailbox. */
+(function () {
+  var EP = 'https://api.web3forms.com/submit', KEY = '85ff8d27-5ec9-4075-bcf3-0b63e864d2a2', MAIL = 'moleculelab.contact@gmail.com';
+  function zh() { return /^zh/i.test(document.documentElement.lang || ''); }
+  function T(a, b) { return zh() ? b : a; }
+  function init() {
+    if (document.getElementById('mlfb-b')) return;
+    var st = document.createElement('style');
+    st.textContent = '.mlfb-b{position:fixed;right:14px;bottom:14px;z-index:900;border:1px solid var(--line,#d0d5dd);background:var(--panel,#fff);color:var(--ink,#101828);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.12)}' +
+      '.mlfb-p{position:fixed;right:14px;bottom:14px;z-index:901;width:min(340px,calc(100vw - 28px));background:var(--panel,#fff);color:var(--ink,#101828);border:1px solid var(--line,#d0d5dd);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(16,24,40,.2);font-size:14px}' +
+      '.mlfb-p h4{margin:0 0 8px;font-size:15px}.mlfb-p textarea,.mlfb-p input{width:100%;box-sizing:border-box;border:1px solid var(--line,#d0d5dd);border-radius:8px;padding:8px;font:inherit;font-size:14px;background:transparent;color:inherit;margin:0 0 8px}.mlfb-p textarea{height:110px;resize:vertical}' +
+      '.mlfb-r{display:flex;gap:8px;align-items:center;justify-content:flex-end}.mlfb-r button{border:1px solid var(--line,#d0d5dd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.mlfb-r button.go{background:var(--acc,#2340ff);color:#fff;border-color:var(--acc,#2340ff)}.mlfb-r button:disabled{opacity:.6;cursor:default}' +
+      '.mlfb-n{font-size:12px;color:var(--mute,#667085);margin:0 0 8px}.mlfb-s{font-size:13px;margin:0 0 8px;min-height:1em}.mlfb-h{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}@media print{.mlfb-b,.mlfb-p{display:none!important}}';
+    document.head.appendChild(st);
+    var b = document.createElement('button'); b.id = 'mlfb-b'; b.type = 'button'; b.className = 'mlfb-b';
+    var p = document.createElement('div'); p.className = 'mlfb-p'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-labelledby', 'mlfb-t');
+    p.innerHTML = '<h4 id="mlfb-t"></h4><p class="mlfb-n" id="mlfb-n"></p><textarea id="mlfb-m" maxlength="2000"></textarea><input id="mlfb-e" type="email" maxlength="120" autocomplete="off"><input class="mlfb-h" id="mlfb-x" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="mlfb-s" id="mlfb-s" role="status" aria-live="polite"></p><div class="mlfb-r"><button type="button" id="mlfb-c"></button><button type="button" class="go" id="mlfb-g"></button></div>';
+    document.body.appendChild(b); document.body.appendChild(p);
+    function $(i) { return document.getElementById(i); }
+    function paint() {
+      b.textContent = T('Feedback', '反馈'); b.setAttribute('aria-label', T('Send feedback', '发送反馈'));
+      $('mlfb-t').textContent = T('Send feedback', '发送反馈');
+      $('mlfb-n').textContent = T('Tell us what is wrong or missing. Pressing Send emails your message, the page name and your language setting to the project mailbox through web3forms.com. Please do not include personal or confidential information.', '告诉我们哪里有问题或缺什么。点“发送”后，你的留言、页面名称和语言设置会通过 web3forms.com 发到项目邮箱。请不要写个人或保密信息。');
+      $('mlfb-m').placeholder = T('Your message', '你的留言'); $('mlfb-m').setAttribute('aria-label', T('Your message', '你的留言'));
+      $('mlfb-e').placeholder = T('Your email (optional, only if you want a reply)', '你的邮箱（可不填，想要回复才填）'); $('mlfb-e').setAttribute('aria-label', T('Your email (optional)', '你的邮箱（可不填）'));
+      $('mlfb-c').textContent = T('Close', '关闭'); $('mlfb-g').textContent = T('Send', '发送');
+    }
+    function open() { paint(); p.hidden = false; b.hidden = true; $('mlfb-m').focus(); }
+    function close() { p.hidden = true; b.hidden = false; b.focus(); }
+    paint(); setInterval(function () { if (p.hidden) paint(); }, 1500);
+    b.onclick = open; $('mlfb-c').onclick = close;
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) close(); });
+    $('mlfb-g').onclick = function () {
+      var m = $('mlfb-m').value.trim(), em = $('mlfb-e').value.trim(), s = $('mlfb-s'), g = $('mlfb-g');
+      if ($('mlfb-x').value) return;
+      if (m.length < 5) { s.textContent = T('Please write a little more.', '请多写几个字。'); return; }
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { s.textContent = T('That email address does not look right.', '这个邮箱地址看起来不对。'); return; }
+      var last = 0; try { last = +localStorage.getItem('ml-fb-t') || 0; } catch (e) {}
+      if (Date.now() - last < 30000) { s.textContent = T('Please wait a moment before sending another message.', '请稍等一会儿再发下一条。'); return; }
+      g.disabled = true; s.textContent = T('Sending…', '正在发送…');
+      var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 20000);
+      fetch(EP, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctl.signal,
+        body: JSON.stringify(Object.assign({ access_key: KEY, subject: 'MoleculeLab Basic feedback', from_name: 'MoleculeLab feedback box', message: m, page: location.pathname.split('/').pop() || 'index.html', language: zh() ? 'zh' : 'en' }, em ? { email: em } : {})) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error('send'); }); })
+        .then(function () { try { localStorage.setItem('ml-fb-t', String(Date.now())); } catch (e) {} $('mlfb-m').value = ''; s.textContent = T('Thank you, your message was sent.', '谢谢，留言已发送。'); })
+        .catch(function () { s.textContent = T('Could not send. You can email us at ' + MAIL + ' instead.', '发送失败。你也可以直接发邮件到 ' + MAIL + '。'); })
+        .then(function () { clearTimeout(to); g.disabled = false; });
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
