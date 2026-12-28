@@ -63,11 +63,11 @@ button.fb{font:inherit;font-size:14px}
 <body>
 <header><a href="index.html">MoleculeLab AI</a><span id="ttl" hidden></span><nav id="nav"></nav><div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
 <main>
-<div class="search"><span class="ib"><input id="q" autocomplete="off"><button type="button" class="x" id="qx" aria-label="Clear">×</button></span><select id="ty"></select><label class="fb"><span id="fbt"></span><input type="file" id="fl" accept=".mol,.sdf" hidden></label><button type="button" class="fb" id="dr"></button><button class="go" id="go"></button></div>
+<div class="search"><span class="ib"><input id="q" autocomplete="off" aria-label="Molecule name, formula or SMILES / 分子名称、分子式或 SMILES"><button type="button" class="x" id="qx" aria-label="Clear">×</button></span><select id="ty"></select><label class="fb"><span id="fbt"></span><input type="file" id="fl" accept=".mol,.sdf" hidden></label><button type="button" class="fb" id="dr"></button><button class="go" id="go"></button></div>
 <p class="bkp"><button type="button" id="bkb">← Back</button></p>
-<div id="msg"></div><div id="hint" class="note"></div><div id="cands"></div><div id="res"></div>
+<div id="msg" role="status" aria-live="polite"></div><div id="hint" class="note"></div><div id="cands"></div><div id="res"></div>
 </main>
-<div class="ov" id="ov" hidden><div class="dg"><div class="row"><b id="dt"></b><button type="button" class="x2" id="dx" aria-label="Close">×</button></div><div id="edt"></div><p class="note" id="dn"></p><div class="row"><label class="note" style="display:flex;align-items:center;gap:6px;margin:0"><span id="kzl">Zoom</span> <input type="range" id="kz" min="0.5" max="3" step="0.1" value="1" style="width:110px"></label><span class="note" id="pnl" style="flex:1 1 180px;margin:0"></span><button type="button" class="sm o" id="dc"></button><button type="button" class="sm" id="ds"></button></div></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt" hidden><div class="dg"><div class="row"><b id="dt"></b><button type="button" class="x2" id="dx" aria-label="Close">×</button></div><div id="edt"></div><p class="note" id="dn"></p><div class="row"><label class="note" style="display:flex;align-items:center;gap:6px;margin:0"><span id="kzl">Zoom</span> <input type="range" id="kz" min="0.5" max="3" step="0.1" value="1" style="width:110px"></label><span class="note" id="pnl" style="flex:1 1 180px;margin:0"></span><button type="button" class="sm o" id="dc"></button><button type="button" class="sm" id="ds"></button></div></div></div>
 <script src="vendor/rdkit/RDKit_minimal.js"></script>
 <script src="vendor/3dmol/3Dmol-min.js"></script>
 <script>
@@ -102,7 +102,7 @@ var G=[['hydroxyl',['[OX2H][#6;!$([#6]=[O,S,N])]']],['carbonyl',['[#6X3]=[OX1]']
 var ready=typeof initRDKitModule==='function'?initRDKitModule({locateFile:function(f){return RB+f}}).then(function(m){RD=m;return m}):Promise.reject(new Error('script'));
 ready.catch(function(){});
 var ZH_UI=true;/* ZH_UI=false hides the Chinese UI (also add .lang{display:none!important} CSS to hide the switch) */try{lang=ZH_UI?(localStorage.getItem('ml-lang')||(/^zh/i.test(navigator.language)?'zh':'en')):'en'}catch(e){}
-function J(u,o){return fetch(u,o).then(function(r){if(!r.ok){var e=new Error('HTTP '+r.status);e.st=r.status;throw e}return r.json()})}
+function J(u,o){o=o||{};var ac=new AbortController(),t=setTimeout(function(){ac.abort()},20000);if(!o.signal)o.signal=ac.signal;return fetch(u,o).then(function(r){if(!r.ok){var e=new Error('HTTP '+r.status);e.st=r.status;throw e}return r.json()}).catch(function(e){if(e&&e.name==='AbortError'){var x=new Error('timeout');x.st=0;throw x}throw e}).finally(function(){clearTimeout(t)})}
 function say(t,er){var m=$('msg');m.textContent=t||'';m.className=er?'err':''}
 function hill(f){var c={};(function add(s,m){var r=/([A-Z][a-z]?)(\d*)|\(([^()]*)\)(\d*)/g,x;while((x=r.exec(s)))x[1]?c[x[1]]=(c[x[1]]||0)+(+x[2]||1)*m:add(x[3],m*(+x[4]||1))})(f,1);
 var k=Object.keys(c).sort();if(c.C)k=['C'].concat(c.H?['H']:[],k.filter(function(e){return e!=='C'&&e!=='H'}));return k.map(function(e){return e+(c[e]>1?c[e]:'')}).join('')}
@@ -123,7 +123,7 @@ if(ids.length===1){await loadCid(ids[0],tk);if(tk===seq)say('');return}await sho
 var j2=await J(PUG+'/compound/name/'+E(q)+'/cids/JSON');if(tk!==seq)return;var i2=j2.IdentifierList.CID;
 if(i2.length===1){await loadCid(i2[0],tk)}else await showCands(i2,0,tk);if(tk===seq)say('')
 }catch(e){if(tk!==seq)return;if(e.st===404){if(ty==='auto'&&RD.get_mol(q)){hint('smiles',q,ty);await bySmiles(q,tk);if(tk===seq)say('');return}return say(L[lang].nf,1)}say(L[lang].nonet+e.message,1)}}
-async function bySmiles(q,tk){var m=RD.get_mol(q);if(!m)return false;var smi=m.get_smiles();m.delete();var cid=null;
+async function bySmiles(q,tk){var m=RD.get_mol(q);if(!m)return false;var smi;try{smi=m.get_smiles()}finally{m.delete()}var cid=null;
 try{var j=await J(PUG+'/compound/smiles/cids/JSON',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'smiles='+E(q)});cid=j.IdentifierList.CID[0]||null}catch(e){}
 if(tk!==seq)return true;
 if(cid)await loadCid(cid,tk);else setCur({cid:null,title:q,pc:{},smiles:smi});return true}
@@ -153,7 +153,7 @@ if(tk.length){var md=$('sfm').value,need=md==='all'?tk.length:Math.min(+md,tk.le
 rows=rows.slice(0,24);
 el.innerHTML='<p class="note">'+(lang==='zh'?'PubChem 返回了 '+found+' 个二维相似度不低于 '+th+'% 的分子（这次搜索最多取 100 个，PubChem 返回时不按相似度排序）。下面显示与你的分子 Morgan 指纹 Tanimoto 值最高的 '+rows.length+' 个。':'PubChem returned '+found+' molecules at or above '+th+'% 2D similarity (this search asks for at most 100, and PubChem does not return them in order of similarity). The '+rows.length+' with the highest Morgan-fingerprint Tanimoto against your molecule are shown.')+fnote+'</p><div class="sim">'+rows.map(function(r){var m=r.s&&RD.get_mol(r.s),sv='';if(m){try{sv=m.get_svg(170,120)}catch(e){}m.delete()}
 return '<div class="cand" style="display:block"><div style="background:#fff;border-radius:8px;text-align:center">'+sv+'</div><b>'+esc(r.p.Title||('CID '+r.p.CID))+'</b> <span class="mono">'+sub(esc(r.p.MolecularFormula))+' · '+esc(r.p.MolecularWeight)+' g/mol</span><div class="note" style="margin:2px 0">Tanimoto '+(r.t==null?'—':r.t.toFixed(2))+' · <a href="https://pubchem.ncbi.nlm.nih.gov/compound/'+r.p.CID+'" target="_blank" rel="noopener">CID '+r.p.CID+'</a></div><button class="sm" data-cid="'+r.p.CID+'">'+Z('Open','打开')+'</button></div>'}).join('')+'</div><p class="note">'+Z('The search runs on PubChem (2D fingerprint, Tanimoto threshold); the score shown is computed here with RDKit Morgan fingerprints (radius 2, 2048 bits), so the two do not match exactly. Similar structure does not mean similar properties or activity. Source: PubChem PUG REST.','搜索在 PubChem 上进行（二维指纹，Tanimoto 阈值）；显示的分数是在这里用 RDKit 的 Morgan 指纹（半径 2，2048 位）重新计算的，所以两者不会完全一致。结构相似不等于性质或活性相似。来源：PubChem PUG REST。')+'</p>'}
-catch(e){if(sq===simSeq)el.innerHTML='<p class="note" style="color:var(--bad)">'+(lang==='zh'?'无法搜索 PubChem（'+esc(e.message)+'）。请稍后重试。':'Could not search PubChem ('+esc(e.message)+'). Try again in a moment.')+'</p>'}}
+catch(e){if(sq===simSeq&&cur===c&&el.isConnected)el.innerHTML='<p class="note" style="color:var(--bad)">'+(lang==='zh'?'无法搜索 PubChem（'+esc(e.message)+'）。请稍后重试。':'Could not search PubChem ('+esc(e.message)+'). Try again in a moment.')+'</p>'}}
 function xl(p){return cur.cid?p+'?cid='+cur.cid:p+'?q='+encodeURIComponent(cur.smiles)+'&t=smiles'}
 var LK='ml-library';
 function mlToast(t){var d=document.createElement('div');d.textContent=t;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1d2b3a;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:99;box-shadow:0 4px 16px rgba(0,0,0,.3)';document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
@@ -182,7 +182,7 @@ el.innerHTML=h+'</div>'}
 async function readFile(f){var tk=++seq;try{await ready}catch(e){if(tk===seq)say(L[lang].rdfail,1);return}
 var txt;try{txt=await f.text()}catch(e){if(tk===seq){$('cands').innerHTML='';$('res').innerHTML='';say(L[lang].badfile,1)}return}if(tk!==seq)return;var out=[];txt.split('$$$$').map(function(x,i){return i?x.replace(/^\r?\n/,''):x}).filter(function(x){return x.trim().length>10}).forEach(function(r,i){var m=RD.get_mol(r);if(!m)return;var smi=m.get_smiles();m.delete();var inf=sdfInfo(r);inf.file=f.name;inf.i=i+1;out.push({name:inf.name||inf.title||f.name.replace(/\.\w+$/,'')+' #'+(i+1),smi:smi,rec:r,info:inf})});out.forEach(function(x){x.info.n=out.length});
 $('cands').innerHTML='';$('res').innerHTML='';if(!out.length)return say(L[lang].badfile,1);say('');if(out.length===1)return openRec(out[0]);cands={file:1,recs:out};drawCands()}
-function setCur(o){simTk=[];simMd='all';if(cur&&cur.mol)cur.mol.delete();cur=o;cur.time=new Date().toISOString();hlg=null;cands=null;$('cands').innerHTML='';analyse();render();load3d()}
+function setCur(o){simSeq++;simTk=[];simMd='all';if(cur&&cur.mol)cur.mol.delete();cur=o;cur.time=new Date().toISOString();hlg=null;cands=null;$('cands').innerHTML='';analyse();render();load3d()}
 function analyse(){var s=cur.smiles,m=s&&RD.get_mol(s);if(!m){cur.bad=1;return}cur.mol=m;
 var mb=m.get_molblock().split('\n'),n=parseInt(mb[3].substr(0,3)),sy=[],ch=0;for(var i=0;i<n;i++)sy.push(mb[4+i].substr(31,3).trim());
 mb.forEach(function(l){if(l.indexOf('M  CHG')===0){var a=l.trim().split(/\s+/);for(var k=3;k<a.length;k+=2)ch+=+a[k+1]}});
@@ -212,7 +212,7 @@ $('res').innerHTML=h;drawInfo();$('sv').onclick=saveMol;if($('simgo'))$('simgo')
 async function load3d(){var c=cur;if(!c||!c.cid||c.cls==='ionic'||c.cls==='metal')return;
 var to,ha=0;try{ha=JSON.parse(c.mol.get_descriptors()).NumHeavyAtoms||0}catch(e){}
 if(ha>150){if($('v3'))$('v3').textContent=L[lang].no3d;return}
-try{var ac=new AbortController();to=setTimeout(function(){ac.abort()},12000);var r=await fetch(PUG+'/compound/cid/'+c.cid+'/record/SDF?record_type=3d',{signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0;c.sdf=await r.text();if(cur===c)show3d()}catch(e){clearTimeout(to);if(cur===c&&$('v3'))$('v3').textContent=L[lang].no3d}}
+try{var ac=new AbortController();to=setTimeout(function(){ac.abort()},12000);var r=await fetch(PUG+'/compound/cid/'+c.cid+'/record/SDF?record_type=3d',{signal:ac.signal});if(!r.ok)throw 0;c.sdf=await r.text();clearTimeout(to);if(cur===c)show3d()}catch(e){clearTimeout(to);if(cur===c&&$('v3'))$('v3').textContent=L[lang].no3d}}
 function show3d(){var el=$('v3');if(!el||!cur.sdf||typeof $3Dmol==='undefined'||cur.cls==='ionic'||cur.cls==='metal')return;el.innerHTML='';v3=$3Dmol.createViewer(el,{backgroundColor:'white'});v3.addModel(cur.sdf,'sdf');sty();v3.zoomTo();v3.render()}
 function sty(){if(!v3)return;var s={bs:{stick:{radius:.14},sphere:{scale:.26}},st:{stick:{radius:.18}}}[m3];v3.setStyle({},s);v3.render()}
 function dtx(){return lang==='zh'?{t:'绘制结构',s:'搜索这个结构',c:'清除',l:'正在加载编辑器…',f:'编辑器加载失败。请检查网络后重试。',e:'请先画出一个结构。',d:'画结构'}:{t:'Draw a structure',s:'Search this structure',c:'Clear',l:'Loading editor…',f:'The editor failed to load. Check your connection and try again.',e:'Draw a structure first.',d:'Draw'}}
@@ -242,7 +242,7 @@ var mp=null;d.addEventListener('mousedown',function(e){if(e.button===1&&cv.conta
 d.addEventListener('mousemove',function(e){if(mp){shift(e.clientX-mp.x,e.clientY-mp.y);mp={x:e.clientX,y:e.clientY};e.stopPropagation()}},true);
 d.addEventListener('mouseup',function(e){if(mp&&e.button===1){mp=null;e.stopPropagation()}},true);
 d.addEventListener('auxclick',function(e){if(e.button===1)e.preventDefault()},true)}
-async function drawGo(){var t=dtx(),k=kReady(),smi='';if(!k){$('dn').textContent=t.l;return}try{smi=await k.getSmiles()}catch(e){}if(!smi){$('dn').textContent=t.e;return}$('ov').hidden=true;DRAWCB(smi)}
+async function drawGo(){var t=dtx(),k=kReady(),smi='';if(!k){$('dn').textContent=t.l;return}var tk=seq;try{smi=await k.getSmiles()}catch(e){}if(tk!==seq)return;if(!smi){$('dn').textContent=t.e;return}$('ov').hidden=true;DRAWCB(smi)}
 function DRAWCB(smi){$('q').value=smi;run(smi,'smiles')}
 $('dr').onclick=openDraw;$('dx').onclick=function(){$('ov').hidden=true};$('dc').onclick=function(){var k=kReady();if(k){try{k.editor.clear()}catch(e){try{k.setMolecule('')}catch(x){}}}};var kz=$('kz');if(kz)kz.oninput=function(){var k=kReady();if(k){try{k.editor.zoom(+this.value)}catch(e){}}};$('ds').onclick=drawGo;
 function hint(k,q,ty){var h=$('hint');if(!h)return;if(ty!=='auto'){h.innerHTML='';return}var t=L[lang],nm={name:t.ty[1],formula:t.ty[2],smiles:t.ty[3]};
