@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reactions &amp; Synthesis · MoleculeLab AI</title>
+<title>Reactions &amp; Synthesis · MoleculeLab</title>
 <style>
 :root{--bg:#f4f7fb;--panel:#fff;--ink:#0e1726;--mute:#5b6878;--line:#d3dce8;--acc:#2540ff;--acc2:#00a3b8;--accbg:rgba(37,64,255,.08);--warn:#8a5a00;--warnbg:#fff4dc;--bad:#b3261e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1319;--panel:#161e28;--ink:#e8eef6;--mute:#93a1b2;--line:#2a3745;--acc:#7c93ff;--acc2:#3fd0e3;--accbg:rgba(124,147,255,.12);--warn:#f1c36b;--warnbg:#2e2412;--bad:#ff8a80;color-scheme:dark}}
@@ -88,7 +88,7 @@ button.tag{border:0;font:inherit;font-size:12px;cursor:pointer}button.tag[aria-p
 
 </head>
 <body>
-<header><a href="index.html">MoleculeLab AI</a><span id="ttl" hidden></span><nav id="nav"></nav><div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
+<header><a href="index.html">MoleculeLab</a><span id="ttl" hidden></span><nav id="nav"></nav><div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
 <main>
 <div class="search"><span class="ib"><input id="q" autocomplete="off"><button type="button" class="x" id="qx" aria-label="Clear">×</button></span><select id="ty"></select><label class="fb"><span id="fbt"></span><input type="file" id="fl" accept=".mol,.sdf" hidden></label><button type="button" class="fb" id="dr"></button><button class="go" id="go"></button></div>
 <p class="bkp"><button type="button" id="bkb">← Back</button></p>
@@ -230,7 +230,7 @@ var RTL=[{rx:['hydroxyl.1','carboxylic.0','ester.3'],l:0},{rx:['carboxylic.1','a
 RT.push({k:'aldehyde',t:['Aldehyde ⇒ oxidation of a primary alcohol (for example PCC, Swern or Dess–Martin); or oxidative cleavage of an alkene (ozonolysis)','醛 ⇒ 伯醇氧化（如 PCC、Swern 或 Dess–Martin）；或烯烃氧化断裂（臭氧解）']},{k:'alkyne',t:['Alkyne ⇒ double elimination from a dihalide; or alkylation of a terminal alkyne (as its acetylide) with an alkyl halide','炔 ⇒ 二卤代物双消除；或末端炔（炔负离子）与卤代烷的烷基化']},{k:'halogen',t:['Alkyl halide ⇒ alcohol (with SOCl2, PBr3 or HX); or radical halogenation of an alkane. Aryl halide ⇒ halogenation of the arene.','卤代烷 ⇒ 醇（用 SOCl2、PBr3 或 HX）；或烷烃的自由基卤代。芳基卤 ⇒ 芳环卤代。']},{k:'nitro',t:['Nitro group ⇒ nitration of an aromatic ring (HNO3, H2SO4)','硝基 ⇒ 芳环硝化（HNO3、H2SO4）']});
 RTL.push({rx:['hydroxyl.0']},{rx:['alkyne.3']},{rx:['hydroxyl.3']},{rx:['aromatic.0']});
 var RTE=[["ester-formation","fischer-esterification"],["amide-formation"],["williamson"],["reductive-amination","gabriel"],["grignard","carbonyl-reduction"],["wittig","olefin-metathesis","e2"],["alcohol-oxidation","fc-acylation"],["sn2","dehydration"],["jones","hydrolysis"],["suzuki"],["alcohol-oxidation","ozonolysis"],["e2"],["nucleophilic-substitution","alkane-radical-halogenation"],["aromatic-nitration"]];RTE.forEach(function(a,j){RTL[j].e=a});
-var RB='vendor/rdkit/',PUG='https://pubchem.ncbi.nlm.nih.gov/rest/pug',EU='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/',TOOL='tool=moleculelab-ai'+(NCBI_EMAIL?'&email='+encodeURIComponent(NCBI_EMAIL):''),
+var RB='vendor/rdkit/',PUG='https://pubchem.ncbi.nlm.nih.gov/rest/pug',EU='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/',TOOL='tool=moleculelab'+(NCBI_EMAIL?'&email='+encodeURIComponent(NCBI_EMAIL):''),
 PF='Title,MolecularFormula,MolecularWeight,ExactMass,SMILES,ConnectivitySMILES,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge',
 RD=null,cur=null,cands=null,lang='en',LT={mode:'mol',rx:null,j:'',rev:0,free:0,abs:0,sort:0,all:null,key:'',off:0,res:null,err:null,busy:0},
 JN=['','J Am Chem Soc','J Org Chem','Org Lett','Angew Chem Int Ed Engl','Chem Rev','J Med Chem','Nature','Science'];

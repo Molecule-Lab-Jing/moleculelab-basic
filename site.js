@@ -1,4 +1,4 @@
-/* MoleculeLab AI: shared script. Basic/Professional mode switch and the spotlight tour. Nothing leaves the browser except what a page itself requests from the services named in About, and a feedback message that the visitor chooses to send. */
+/* MoleculeLab: shared script. Basic/Professional mode switch and the spotlight tour. Nothing leaves the browser except what a page itself requests from the services named in About, and a feedback message that the visitor chooses to send. */
 /* Public edition: index.html?edition=public opens English, Basic mode with the mode and language switches hidden (for sharing a link to the three basic tools). It lasts for this browser tab only; ?edition=full turns it off. */
 (function () {
   var ed = null;
@@ -75,7 +75,7 @@
 
   /* ---------- tour ---------- */
   var S = [
-    { p: 'index.html', c: 1, t: 'Welcome to MoleculeLab AI', x: 'Take a one-minute tour with aspirin as the example. You will click through the real pages. You can leave at any time.', nx: 'Start tour' },
+    { p: 'index.html', c: 1, t: 'Welcome to MoleculeLab', x: 'Take a one-minute tour with aspirin as the example. You will click through the real pages. You can leave at any time.', nx: 'Start tour' },
     { p: 'index.html', sel: '#modes', t: '1. Choose a tool', x: 'Each button is a tool. Molecular Exploration is selected. It looks up one molecule and shows its structure, description and functional groups.', pre: function () { var e = document.querySelector('.mode[data-m="explore"]'); if (e && e.getAttribute('aria-checked') !== 'true') e.click(); } },
     { p: 'index.html', sel: '.search', act: '#go', t: '2. Search a molecule', x: 'We typed aspirin for you. You can enter a name, a formula or a SMILES string. Press Search.', pre: function () { var q = document.getElementById('q'); if (q && !q.value) { q.value = 'aspirin'; q.dispatchEvent(new Event('input', { bubbles: true })); } } },
     { p: 'explorer.html', u: 'explorer.html?q=aspirin&t=name', sel: '#zmb', up: '.card', t: '3. The structure', x: 'This is the 2D structure of aspirin. Enlarge zooms it, and the buttons below download it or show atom numbers.' },
@@ -91,7 +91,7 @@
     { p: 'reaction.html', c: 1, t: 'That is the basics', x: 'You can restart this tour from Guide at any time. Switch to Professional at the top right to add Molecular Screening and Functional Molecules; Professional hides the Guide.', nx: 'Finish' }
   ];
   var ZH = [
-    ['欢迎使用 MoleculeLab AI', '用阿司匹林做例子，花一分钟走一遍。你会点击真实的页面，随时可以退出。', '开始引导'],
+    ['欢迎使用 MoleculeLab', '用阿司匹林做例子，花一分钟走一遍。你会点击真实的页面，随时可以退出。', '开始引导'],
     ['1. 选择工具', '每个按钮是一个工具。当前选中的是分子探索：查找一个分子，显示它的结构、说明和官能团。'],
     ['2. 搜索分子', '我们替你输入了 aspirin。你可以输入名称、分子式或 SMILES。点“搜索”。'],
     ['3. 结构', '这是阿司匹林的二维结构。“放大”可以放大它，下面的按钮可以下载图片或显示原子编号。'],

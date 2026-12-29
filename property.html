@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Molecular Properties · MoleculeLab AI</title>
+<title>Molecular Properties · MoleculeLab</title>
 <style>
 :root{--bg:#f4f7fb;--panel:#fff;--ink:#0e1726;--mute:#5b6878;--line:#d3dce8;--acc:#2540ff;--acc2:#00a3b8;--accbg:rgba(37,64,255,.08);--warn:#8a5a00;--warnbg:#fff4dc;--bad:#b3261e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1319;--panel:#161e28;--ink:#e8eef6;--mute:#93a1b2;--line:#2a3745;--acc:#7c93ff;--acc2:#3fd0e3;--accbg:rgba(124,147,255,.12);--warn:#f1c36b;--warnbg:#2e2412;--bad:#ff8a80;color-scheme:dark}}
@@ -67,7 +67,7 @@ details.card>summary{cursor:pointer;list-style:revert}details.card[open]>summary
 .sv-on{opacity:.55;background:#e5e7eb!important;color:#4b5563!important;border-color:#cbd5e1!important}</style>
 </head>
 <body>
-<header><a href="index.html">MoleculeLab AI</a><span id="ttl" hidden></span><nav id="nav"></nav><div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
+<header><a href="index.html">MoleculeLab</a><span id="ttl" hidden></span><nav id="nav"></nav><div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
 <main>
 <div class="search"><span class="ib"><input id="q" autocomplete="off"><button type="button" class="x" id="qx" aria-label="Clear">×</button></span><select id="ty"></select><label class="fb"><span id="fbt"></span><input type="file" id="fl" accept=".mol,.sdf" hidden></label><button type="button" class="fb" id="dr"></button><button class="go" id="go"></button></div>
 <p class="bkp"><button type="button" id="bkb">← Back</button></p>
@@ -115,7 +115,7 @@ more:['More rotatable bonds mean more possible shapes. In the Veber guideline, 1
 more:['Fsp3 is the number of sp3 carbons divided by the total number of carbons. Higher values mean a more three-dimensional, less flat molecule. The literature discusses links to solubility and clinical success, but those links are correlations, not proof of cause.','Fsp3 等于 sp3 碳数除以碳总数。数值越高，分子越立体、越不平。文献讨论过它与溶解度和临床成功率的关系，但这些关系是相关性，不能证明因果。']},
 {id:'rule',mesh:'Drug Design',bk:'rule of five drug-likeness',qm:'("rule of five" OR drug-likeness OR "oral bioavailability")',exp:[],src:[{w:'Lipinski rule of five',h:['thresholds applied to RDKit values','阈值应用于 RDKit 数值'],q:'Lipinski CA[Author] AND "experimental and computational approaches"[Title]'},{w:'Veber guideline',h:['rotatable bonds and TPSA thresholds','可旋转键和 TPSA 阈值'],q:'Veber DF[Author] AND "oral bioavailability"[Title] AND "molecular properties"[Title]'}],k:['lipinski','veber','rule of five','drug-like','druglike','类药','五规则'],q:'("rule of five"[Title/Abstract] OR "drug-likeness"[Title])',n:['Drug-likeness rules (Lipinski, Veber)','类药性规则（Lipinski、Veber）'],one:['Simple rules that check whether a molecule resembles orally active drugs.','用来判断分子是否像口服药物的简单规则。'],
 more:['Lipinski’s rule of five flags molecular weight above 500, LogP above 5, more than 5 hydrogen-bond donors, or more than 10 acceptors. Veber’s guideline looks at rotatable bonds (10 or fewer) and TPSA (140 Å² or less). These are screening aids, not proof of efficacy or safety, and many drugs break them.','Lipinski 五规则会标记：分子量大于 500、LogP 大于 5、氢键供体多于 5 个、受体多于 10 个。Veber 规则看可旋转键（不超过 10）和 TPSA（不超过 140 Å²）。它们只是筛选辅助，不能证明药效或安全性，不少药物也不满足这些规则。']}];
-var RB='vendor/rdkit/',PUG='https://pubchem.ncbi.nlm.nih.gov/rest/pug',EU='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/',TOOL='tool=moleculelab-ai'+(NCBI_EMAIL?'&email='+encodeURIComponent(NCBI_EMAIL):''),
+var RB='vendor/rdkit/',PUG='https://pubchem.ncbi.nlm.nih.gov/rest/pug',EU='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/',TOOL='tool=moleculelab'+(NCBI_EMAIL?'&email='+encodeURIComponent(NCBI_EMAIL):''),
 PF='Title,MolecularFormula,MolecularWeight,ExactMass,SMILES,ConnectivitySMILES,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge',
 RD=null,cur=null,cands=null,view='home',pid=null,lang='en',LT={scope:0,wide:0,j:'',rev:0,free:0,off:0,so:'relevance',res:null,err:null,busy:0},JN=['','JAMA','N Engl J Med','Lancet','BMJ','Nature','Science','J Med Chem'];
 var $=function(i){return document.getElementById(i)},E=encodeURIComponent,MET=/^(Li|Na|K|Rb|Cs|Be|Mg|Ca|Sr|Ba|Al|Ga|Sn|Pb|Ti|V|Cr|Mn|Fe|Co|Ni|Cu|Zn|Zr|Mo|Ru|Rh|Pd|Ag|Cd|Pt|Au|Hg)$/;
