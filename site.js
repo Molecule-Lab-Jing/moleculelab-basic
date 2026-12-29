@@ -225,6 +225,7 @@
       if (cut < 0 || cut > 90) { cut = 90; if (s.length <= cut) return s; return s.slice(0, cut).replace(/\s+\S*$/, '') + ' …'; }
       return s.slice(0, cut + 1) + ' …';
     }
+    function lab(d, t) { return d.open ? (zh() ? '收起' : 'Show less') : prev(t); }
     function ok(el) {
       if (el.hidden || el.style.display === 'none') return false;
       if (el.closest('details,table,.ov,.mlt-c,.mlt-card,.mlt-r,#tourb')) return false;
@@ -237,7 +238,7 @@
         document.querySelectorAll('.note').forEach(function (el) {
           if (el.tagName === 'SUMMARY') return;
           var d = el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('mlx-fold') ? el.parentNode : null, t = el.textContent || '';
-          if (d) { d.hidden = !t.trim(); var s = d.firstChild, p = prev(t); if (s && s.textContent !== p) s.textContent = p; return; }
+          if (d) { d.hidden = !t.trim(); var s = d.firstChild, p = lab(d, t); if (s && s.textContent !== p) s.textContent = p; return; }
           var tt = t.trim(); if (tt.length < (/[\u4e00-\u9fff]/.test(tt) ? 110 : MIN) || !ok(el)) return;
           var nd = document.createElement('details'); nd.className = 'mlx-fold';
           var sm = document.createElement('summary'); sm.textContent = prev(t); nd.appendChild(sm);
@@ -247,6 +248,13 @@
       busy = false;
     }
     function later() { if (busy) return; clearTimeout(timer); timer = setTimeout(sweep, 120); }
+    /* while a fold is open its label reads "Show less", so the first sentence is not repeated above the full text */
+    document.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d || !d.classList || !d.classList.contains('mlx-fold')) return;
+      var n = d.querySelector('.note'), s = d.firstChild, p = lab(d, n ? n.textContent || '' : '');
+      if (s && s.textContent !== p) { busy = true; s.textContent = p; busy = false; }
+    }, true);
     sweep();
     var mo = new MutationObserver(function () { later(); }); mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     var sw0 = sweep; sweep = function () { sw0(); mo.takeRecords(); };
