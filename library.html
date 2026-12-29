@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mono{font:12.5px ui-monospace,Consolas,monospace;color:var(--mute);word-break:break-all}
 .m input[type=text],.m textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px}
 .m textarea{min-height:52px;resize:vertical}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px;margin:0 6px 6px 0;font-size:13px}.chip button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0 4px}#selbar{margin-top:10px}#imp .row{justify-content:flex-start}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #cmp{margin-top:18px}#cmp .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:520px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
 td.t{background:#fff;text-align:center}td.t svg{max-width:100%}
@@ -43,8 +43,6 @@ a.chip{text-decoration:none;display:inline-block}
 .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:var(--line);color:var(--mute);width:22px;height:22px;border-radius:50%;cursor:pointer;line-height:1;font-size:15px;padding:0}
 .ib input:placeholder-shown+.x{display:none}
 @media (max-width:760px){header{padding:12px 16px;flex-wrap:wrap;gap:8px 12px}header nav{order:3;flex:0 0 100%;flex-wrap:wrap}main{padding:18px 14px 50px}}
-/* English-only draft: Chinese switch hidden (see ZH_UI in the script) */
-.lang{display:none!important}
 .bkp{margin:8px 0 0}.bkp button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
 #totop{position:fixed;right:16px;bottom:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:none;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.2)}#totop.on{display:block}
 </style>
@@ -56,7 +54,7 @@ a.chip{text-decoration:none;display:inline-block}
 
 <div class="warn" id="loc"></div>
 <div class="tool"><input type="search" id="s" autocomplete="off"><select id="so"></select><button class="sm o" id="ej"></button><button class="sm o" id="ec"></button><label class="sm o" id="il" style="display:inline-block"><span id="it"></span><input type="file" id="fi" accept=".json,application/json" hidden></label></div>
-<div id="msg"></div><div id="cmp"></div><div id="list"></div>
+<div id="imp"></div><div id="selbar"></div><div id="msg"></div><div id="cmp"></div><div id="list"></div>
 </main>
 <script src="vendor/rdkit/RDKit_minimal.js"></script>
 <script>
@@ -64,7 +62,7 @@ var L={en:{ttl:'My Molecules',ph:'Search name, formula, SMILES, tag or note',so:
 count:'{n} molecules',empty:'Nothing here yet. Open Molecular Exploration, search a molecule and click “Save to library”.',nomatch:'No molecule matches your search.',
 local:'Your library is stored only in this browser on this computer. Clearing browser data or switching computers will lose it, so export a backup regularly.',
 del:'Delete',delc:'Delete this molecule from your library?',tags:'Tags, comma separated',note:'Notes',cmp:'Compare',cmpHint:'Select at least 2 molecules (up to 4) to compare them side by side.',max4:'You can compare up to 4 molecules.',
-saveErr:'Could not save. Browser storage may be full or disabled.',impOk:'Imported {n} of {m} records. Duplicates and invalid records were skipped.',impBad:'This file is not a valid library export.',
+saveErr:'Could not save. Browser storage may be full or disabled.',impOk:'Imported {n} of {m} records. Duplicates and invalid records were skipped.',impBad:'This file is not a valid library export.',impPrev:'File {f}: {t} records. New: {n}. Duplicate: {d}. Invalid: {b}. Nothing is imported until you confirm.',impGo:'Import {n} new',impNo:'Cancel',selLbl:'Selected {n}/4',selClr:'Clear selection',selRm:'Remove from selection',
 src:{pubchem:'PubChem',file:'File',smiles:'SMILES',import:'Import'},cls:{org:'Organic',inorg:'Inorganic',ionic:'Ionic / multi-component',metal:'Metal-containing'},
 snap:'Values are the snapshot saved with each molecule: local RDKit {v} and PubChem where available. Descriptors that do not apply to a compound type are left blank.',
 r:{st:'Structure',fo:'Formula',cl:'Class',mw:'Molecular weight',em:'Exact mass',lp:'LogP (RDKit Crippen)',xl:'LogP (PubChem XLogP3)',tp:'TPSA (RDKit)',tx:'TPSA (PubChem)',hd:'H-bond donors',ha:'H-bond acceptors',rb:'Rotatable bonds',rg:'Ring count',hv:'Heavy atoms',fs:'Fraction Csp3',ch:'Formal charge',gr:'Functional groups',sr:'Source',nt:'Notes'},
@@ -73,7 +71,7 @@ zh:{ttl:'我的分子库',ph:'搜索名称、分子式、SMILES、标签或备�
 count:'共 {n} 个分子',empty:'这里还没有分子。打开分子探索页，搜索一个分子，点“加入分子库”。',nomatch:'没有符合搜索条件的分子。',
 local:'分子库只保存在这台电脑的这个浏览器里。清除浏览器数据或换电脑都会丢失，请定期导出备份。',
 del:'删除',delc:'确定从分子库中删除这个分子吗？',tags:'标签，用逗号分隔',note:'备注',cmp:'比较',cmpHint:'至少选 2 个分子（最多 4 个），并排比较。',max4:'最多只能同时比较 4 个分子。',
-saveErr:'保存失败，浏览器存储可能已满或被禁用。',impOk:'已导入 {m} 条中的 {n} 条，重复和无效的记录已跳过。',impBad:'这个文件不是有效的分子库导出文件。',
+saveErr:'保存失败，浏览器存储可能已满或被禁用。',impOk:'已导入 {m} 条中的 {n} 条，重复和无效的记录已跳过。',impBad:'这个文件不是有效的分子库导出文件。',impPrev:'文件 {f}：共 {t} 条。新增 {n} 条，重复 {d} 条，无效 {b} 条。确认前不会导入。',impGo:'导入新增的 {n} 条',impNo:'取消',selLbl:'已选 {n}/4',selClr:'清空选择',selRm:'取消选择',
 src:{pubchem:'PubChem',file:'文件',smiles:'SMILES',import:'导入'},cls:{org:'有机化合物',inorg:'无机化合物',ionic:'离子 / 多组分',metal:'含金属'},
 snap:'数值是每个分子保存时的快照：本地 RDKit {v}，以及可得的 PubChem 数据。不适用于该化合物类型的描述符留空。',
 r:{st:'结构',fo:'分子式',cl:'类别',mw:'分子量',em:'精确质量',lp:'LogP（RDKit Crippen）',xl:'LogP（PubChem XLogP3）',tp:'TPSA（RDKit）',tx:'TPSA（PubChem）',hd:'氢键供体',ha:'氢键受体',rb:'可旋转键',rg:'环数量',hv:'非氢原子数',fs:'Fsp3',ch:'形式电荷',gr:'官能团',sr:'来源',nt:'备注'},
@@ -81,7 +79,7 @@ g:{hydroxyl:'羟基',carbonyl:'羰基',carboxylic:'羧酸',ester:'酯',ether:'�
 var LK='ml-library',lang='en',lib=[],sel=[],RD=null,RB='vendor/rdkit/';
 var $=function(i){return document.getElementById(i)};
 var ready=typeof initRDKitModule==='function'?initRDKitModule({locateFile:function(f){return RB+f}}).then(function(m){RD=m;return m}):Promise.reject(new Error('script'));ready.catch(function(){});
-var ZH_UI=false;/* English-only draft: set ZH_UI=true and delete the .lang{display:none!important} CSS line to bring the Chinese UI back */try{lang=ZH_UI?(localStorage.getItem('ml-lang')||(/^zh/i.test(navigator.language)?'zh':'en')):'en'}catch(e){}
+var ZH_UI=true;try{lang=ZH_UI?(localStorage.getItem('ml-lang')||(/^zh/i.test(navigator.language)?'zh':'en')):'en'}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function sub(f){return esc(f).replace(/\d+/g,'<sub>$&</sub>')}
 function fm(v,n){return v==null||v===''||isNaN(v)?'—':(+v).toFixed(n)}
@@ -93,10 +91,10 @@ function byId(id){return lib.filter(function(x){return x.id===id})[0]}
 function cell(v){var s=String(v==null?'':v);if(typeof v!=='number'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function toCSV(a){var h=['id','name','formula','smiles','pubchem_cid','source','created','class','mw','exact_mass','logp_rdkit','tpsa_rdkit','hbd','hba','rotatable_bonds','rings','heavy_atoms','fsp3','charge','groups','tags','note'];
 return [h.map(cell).join(',')].concat(a.map(function(m){var d=m.d||{};return [m.id,m.name,m.formula,m.smiles,m.cid,m.src,m.created,m.cls,d.mw,d.em,d.logp,d.tpsa,d.hbd,d.hba,d.rot,d.rings,d.heavy,d.fsp3,d.charge,(m.groups||[]).join(';'),(m.tags||[]).join(';'),m.note].map(cell).join(',')})).join('\r\n')}
-function parseImport(txt,have){var a;try{a=JSON.parse(txt)}catch(e){return {ok:false}}if(!Array.isArray(a))return {ok:false};var add=[],seen=Object.create(null);have.forEach(function(x){seen[x.smiles]=1});
-a.forEach(function(m,i){if(!m||typeof m.smiles!=='string'||!m.smiles||seen[m.smiles])return;seen[m.smiles]=1;
+function parseImport(txt,have){var a;try{a=JSON.parse(txt)}catch(e){return {ok:false}}if(!Array.isArray(a))return {ok:false};var add=[],dup=0,bad=0,seen=Object.create(null);have.forEach(function(x){seen[x.smiles]=1});
+a.forEach(function(m,i){if(!m||typeof m.smiles!=='string'||!m.smiles){bad++;return}if(seen[m.smiles]){dup++;return}seen[m.smiles]=1;
 add.push({id:'m'+Date.now().toString(36)+i,name:String(m.name||m.smiles).slice(0,120),smiles:m.smiles.slice(0,2000),cid:+m.cid||null,formula:String(m.formula||'').slice(0,60),cls:String(m.cls||''),src:String(m.src||'import'),created:String(m.created||new Date().toISOString()),note:String(m.note||'').slice(0,2000),tags:Array.isArray(m.tags)?m.tags.slice(0,10).map(String):[],d:m.d&&typeof m.d==='object'?m.d:{},pc:m.pc&&typeof m.pc==='object'?m.pc:{},groups:Array.isArray(m.groups)?m.groups.map(String):[],rec:Array.isArray(m.rec)?m.rec:[]})});
-return {ok:true,add:add,total:a.length}}
+return {ok:true,add:add,total:a.length,dup:dup,bad:bad}}
 function filt(a,q,k){q=String(q||'').toLowerCase().trim();var r=a.filter(function(m){return !q||[m.name,m.formula,m.smiles,m.note,(m.tags||[]).join(' ')].join(' ').toLowerCase().indexOf(q)>-1});
 r.sort(k==='name'?function(x,y){return String(x.name).localeCompare(String(y.name))}:k==='mw'?function(x,y){return ((x.d&&x.d.mw)||0)-((y.d&&y.d.mw)||0)}:function(x,y){return String(y.created).localeCompare(String(x.created))});return r}
 /* ---- rendering ---- */
@@ -109,7 +107,8 @@ else h=a.map(function(m){var d=m.d||{};return '<div class="card m"><div class="t
 +'<div class="row"><span class="note">'+(Object.prototype.hasOwnProperty.call(t.cls,m.cls)?t.cls[m.cls]:esc(m.cls))+'</span><button class="sm d" data-del="'+esc(m.id)+'">'+t.del+'</button></div></div>'}).join('');
 $('list').innerHTML=h;say(t.count.replace('{n}',lib.length));thumbs()}
 function thumbs(){ready.then(function(){document.querySelectorAll('[data-sv]').forEach(function(el){var m=byId(el.dataset.sv),r=m&&RD.get_mol(m.smiles);if(r){el.innerHTML=r.get_svg(180,120);r.delete()}})}).catch(function(){})}
-function cmp(){var t=L[lang],el=$('cmp'),ms=sel.map(byId).filter(Boolean);
+function selbar(){var t=L[lang],el=$('selbar'),ms=sel.map(byId).filter(Boolean);if(!ms.length){el.innerHTML='';return}el.innerHTML='<span class="note" style="margin-right:8px">'+t.selLbl.replace('{n}',ms.length)+'</span>'+ms.map(function(m){return '<span class="chip">'+esc(m.name)+'<button type="button" data-unsel="'+esc(m.id)+'" aria-label="'+t.selRm+': '+esc(m.name)+'">×</button></span>'}).join('')+'<button type="button" class="sm o" id="selclr">'+t.selClr+'</button>'}
+function cmp(){var t=L[lang],el=$('cmp'),ms=sel.map(byId).filter(Boolean);selbar();
 if(ms.length<2){el.innerHTML=ms.length?'<p class="note">'+t.cmpHint+'</p>':'';return}
 var R=[['fo',function(m){return sub(m.formula||'')}],['cl',function(m){return t.cls[m.cls]||'—'}],['mw',function(m){return fm((m.d||{}).mw,2)}],['em',function(m){return fm((m.d||{}).em,4)}],['lp',function(m){return fm((m.d||{}).logp,2)}],['xl',function(m){return fm((m.pc||{}).xlogp,1)}],['tp',function(m){return fm((m.d||{}).tpsa,2)}],['tx',function(m){return fm((m.pc||{}).tpsa,2)}],['hd',function(m){return fm((m.d||{}).hbd,0)}],['ha',function(m){return fm((m.d||{}).hba,0)}],['rb',function(m){return fm((m.d||{}).rot,0)}],['rg',function(m){return fm((m.d||{}).rings,0)}],['hv',function(m){return fm((m.d||{}).heavy,0)}],['fs',function(m){return fm((m.d||{}).fsp3,2)}],['ch',function(m){return fm((m.d||{}).charge,0)}],['gr',function(m){return (m.groups||[]).map(function(g){return esc(t.g[g]||g)}).join(', ')||'—'}],['sr',srcHTML],['nt',function(m){return esc(m.note||'')||'—'}]];
 el.innerHTML='<div class="card"><h3 style="margin:0 0 8px">'+t.cmp+'</h3><div class="wrap"><table><tr><th></th>'+ms.map(function(m){return '<th>'+esc(m.name)+'</th>'}).join('')+'</tr><tr><th>'+t.r.st+'</th>'+ms.map(function(m){return '<td class="t" data-sv2="'+esc(m.id)+'"></td>'}).join('')+'</tr>'
@@ -123,7 +122,7 @@ var so=$('so'),v=so.value||'new';so.innerHTML=['new','name','mw'].map(function(k
 document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});document.documentElement.lang=lang==='zh'?'zh-CN':'en'}
 document.addEventListener('click',function(e){var b;
 if((b=e.target.closest('[data-del]'))){if(confirm(L[lang].delc)){var before=lib;lib=lib.filter(function(x){return x.id!==b.dataset.del});if(!save()){lib=before;list();cmp();return}sel=sel.filter(function(x){return x!==b.dataset.del});list();cmp()}}
-else if((b=e.target.closest('[data-l]'))){lang=b.dataset.l;try{localStorage.setItem('ml-lang',lang)}catch(x){}lbl();list();cmp()}});
+else if((b=e.target.closest('[data-l]'))){lang=b.dataset.l;try{localStorage.setItem('ml-lang',lang)}catch(x){}lbl();list();cmp();showImp()}});
 document.addEventListener('change',function(e){var t=e.target,m;
 if(t.dataset.sel){var i=sel.indexOf(t.dataset.sel);if(t.checked){if(sel.length>=4){t.checked=false;say(L[lang].max4,1);return}if(i<0)sel.push(t.dataset.sel)}else if(i>-1)sel.splice(i,1);cmp()}
 else if(t.dataset.note&&(m=byId(t.dataset.note))){m.note=t.value.slice(0,2000);save()}
@@ -133,7 +132,15 @@ document.addEventListener('input',function(e){var t=e.target,m;if(t.dataset&&t.d
 $('s').oninput=list;
 $('ej').onclick=function(){dl('moleculelab-library.json',JSON.stringify(lib,null,1),'application/json')};
 $('ec').onclick=function(){dl('moleculelab-library.csv','\ufeff'+toCSV(lib),'text/csv')};
-$('fi').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){var r=parseImport(rd.result,lib);if(!r.ok)return say(L[lang].impBad,1);var before=lib;lib=lib.concat(r.add);if(!save()){lib=before;list();return}list();say(L[lang].impOk.replace('{n}',r.add.length).replace('{m}',r.total))};rd.readAsText(f)};
+var pend=null;
+function showImp(){var el=$('imp'),t=L[lang];if(!pend){el.innerHTML='';return}var r=parseImport(pend.t,lib);if(!r.ok){pend=null;el.innerHTML='';return say(t.impBad,1)}
+el.innerHTML='<div class="card"><p style="margin:0 0 8px">'+t.impPrev.replace('{f}',esc(pend.f)).replace('{t}',r.total).replace('{n}',r.add.length).replace('{d}',r.dup).replace('{b}',r.bad)+'</p><div class="row">'+(r.add.length?'<button type="button" class="sm" id="impgo">'+t.impGo.replace('{n}',r.add.length)+'</button>':'')+'<button type="button" class="sm o" id="impno">'+t.impNo+'</button></div></div>'}
+$('fi').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){var r=parseImport(rd.result,lib);if(!r.ok){pend=null;showImp();return say(L[lang].impBad,1)}say('');pend={f:f.name,t:rd.result};showImp()};rd.readAsText(f)};
+document.addEventListener('click',function(e){var id=e.target.id,b;
+if(id==='impno'){pend=null;showImp()}
+else if(id==='impgo'&&pend){var r=parseImport(pend.t,lib);pend=null;showImp();if(!r.ok)return say(L[lang].impBad,1);var before=lib;lib=lib.concat(r.add);if(!save()){lib=before;list();return}list();say(L[lang].impOk.replace('{n}',r.add.length).replace('{m}',r.total))}
+else if((b=e.target.closest('[data-unsel]'))){var u=b.dataset.unsel;sel=sel.filter(function(x){return x!==u});document.querySelectorAll('[data-sel]').forEach(function(c){if(c.dataset.sel===u)c.checked=false});cmp()}
+else if(id==='selclr'){sel=[];document.querySelectorAll('[data-sel]').forEach(function(c){c.checked=false});cmp()}});
 load();lbl();list();if(loadBad)say('Your saved library could not be read, so it is shown as empty. A copy of the stored data was kept in this browser under the key ml-library-backup.',1);
 </script>
 <script>(function(){var b=document.getElementById('bkb');if(b)b.onclick=function(){if(history.length>1)history.back();else location.href='index.html'}})()</script>

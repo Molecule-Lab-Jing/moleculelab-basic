@@ -59,18 +59,17 @@ button.fb{font:inherit;font-size:14px}
 #edt{width:100%;height:min(440px,58vh);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .x2{border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;line-height:1}
 @media (max-width:760px){header{padding:12px 16px;flex-wrap:wrap;gap:8px 12px}header nav{order:3;flex:0 0 100%;flex-wrap:wrap}main{padding:20px 14px 50px}}
-/* English-only draft: Chinese switch hidden (see ZH_UI in the script) */
-.lang{display:none!important}
 .bkp{margin:8px 0 0}.bkp button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
 #totop{position:fixed;right:16px;bottom:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:none;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.2)}#totop.on{display:block}
+html[lang=zh-CN] .en{display:none}html:not([lang=zh-CN]) .zh{display:none}
 </style>
 </head>
 <body>
-<header><a href="index.html">MoleculeLab</a><nav id="nav"></nav></header>
+<header><a href="index.html">MoleculeLab</a><nav id="nav"></nav><div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
 <main>
 <p class="bkp"><button type="button" id="bkb">← Back</button></p>
 
-<h1 style="margin:0 0 6px;font-size:28px">Terms of use</h1>
+<div class="en"><h1 style="margin:0 0 6px;font-size:28px">Terms of use</h1>
 <p class="note" style="margin:0 0 6px">Last updated 14 December 2026. By using MoleculeLab you agree to these terms.</p>
 
 <div class="card"><h3>1. Using the site</h3>
@@ -96,13 +95,47 @@ button.fb{font:inherit;font-size:14px}
 
 <div class="card"><h3>6. Ownership and changes</h3>
 <p>© 2026 MoleculeLab. All rights reserved. These terms may be updated; the date above shows the latest version. Continued use after an update means you accept it.</p></div>
+</div>
+<div class="zh"><h1 style="margin:0 0 6px;font-size:28px">使用条款</h1>
+<p class="note" style="margin:0 0 6px">最后更新于 2026 年 12 月 14 日。使用 MoleculeLab 即表示你同意这些条款。本页中文为方便阅读的译文，如有出入，以英文原文为准。</p>
+
+<div class="card"><h3>1. 使用本站</h3>
+<p>你可以把 MoleculeLab 及其显示的结果用于自己的学习、研究和内部工作。本站免费提供，并可能随时变更或停止。</p></div>
+
+<div class="card"><h3>2. 你不可以做的事</h3>
+<ul>
+<li>未经书面许可，复制、镜像、重新发布或再分发本站的代码、设计、文字或整理的内容（例如反应百科及其概述），无论是全部还是大部分。</li>
+<li>使用自动化工具抓取本站，或通过本站发送批量或重复的自动请求。</li>
+<li>对本站进行逆向工程，或用它来构建有竞争性的产品或服务。</li>
+<li>删除或修改版权或署名声明。</li></ul>
+<p class="note">引用一小段并附上指回本站的链接是可以的。</p></div>
+
+<div class="card"><h3>3. 第三方数据和工具</h3>
+<p>结果来自公共服务和开源库（见<a href="about.html">关于与方法</a>）。它们的数据和软件仍受各自的许可和条款约束，这些条款适用于相应的内容。本站与它们没有隶属关系，也未获得它们的认可。</p></div>
+
+<div class="card"><h3>4. 不构成专业建议，不作担保</h3>
+<p>本站仅供信息和教育之用。它不是医疗、安全、监管或其他专业建议，不得用于临床、安全或监管方面的决定。计算值是估计值，反应内容是参考而不是预测，第三方的数据可能有错误。依赖这里显示的任何内容之前，请先核对原始来源。</p>
+<p>本站按“现状”提供，不附带任何形式的担保。在法律允许的范围内，所有者不对因使用本站而产生的损失负责。</p></div>
+
+<div class="card"><h3>5. 你的数据</h3>
+<p>你保存的分子存放在你自己的浏览器中，不会发送给本站所有者。为了显示结果，你的浏览器会把你输入的分子、名称或搜索词发送给<a href="about.html">关于与方法</a>中列出的第三方服务，这些请求适用它们各自的隐私政策。页面使用的开源库由本站自己提供，不通过第三方内容分发网络。本站自己不使用账号、广告或统计分析。反馈框只有在你点“发送”时才会发送内容：你的留言、你选填的邮箱地址、页面名称和语言设置会通过表单服务 web3forms.com 发到项目邮箱，该请求适用其隐私政策。</p></div>
+
+<div class="card"><h3>6. 所有权与变更</h3>
+<p>© 2026 MoleculeLab。保留所有权利。这些条款可能会更新，上面的日期表示最新版本。更新之后继续使用，即表示你接受更新。</p></div>
+</div>
 </main>
 <script>
 (function(){var N=[['explorer.html','Molecular Exploration'],['property.html','Molecular Properties'],['reaction.html','Reactions &amp; Synthesis'],['design.html','Molecular Screening'],['functional.html','Functional Molecules'],['library.html','My Molecules']];
-document.getElementById('nav').innerHTML=N.map(function(n){return !n[0]?'<i title="Coming soon">'+n[1]+'</i>':'<a href="'+n[0]+'">'+n[1]+'</a>'}).join('')})();
+var Zn=['分子探索','分子性质','反应与合成','分子筛选','功能分子','我的分子库'],zhl=false;try{zhl=(localStorage.getItem('ml-lang')||(/^zh/i.test(navigator.language)?'zh':'en'))==='zh'}catch(e){}
+document.getElementById('nav').innerHTML=N.map(function(n,i){var nm=zhl?Zn[i]:n[1];return !n[0]?'<i>'+nm+'</i>':'<a href="'+n[0]+'">'+nm+'</a>'}).join('')})();
 </script>
 <script>(function(){var b=document.getElementById('bkb');if(b)b.onclick=function(){if(history.length>1)history.back();else location.href='index.html'}})()</script>
 <button type="button" id="totop" aria-label="Back to top" title="Back to top">↑</button><script>(function(){var b=document.getElementById('totop');window.addEventListener('scroll',function(){b.className=window.scrollY>600?'on':''},{passive:true});b.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})}})()</script>
+<script>(function(){var lang='en';try{lang=localStorage.getItem('ml-lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){}
+var zh=lang==='zh';document.documentElement.lang=zh?'zh-CN':'en';
+document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+if(zh){document.title='使用条款 · MoleculeLab';var b=document.getElementById('bkb');if(b)b.textContent='← 返回';var t=document.getElementById('totop');if(t){t.setAttribute('aria-label','回到顶部');t.title='回到顶部'}}
+document.addEventListener('click',function(e){var b=e.target.closest('.lang [data-l]');if(b){try{localStorage.setItem('ml-lang',b.dataset.l)}catch(x){}location.reload()}})})();</script>
 <script src="site.js"></script>
 </body>
 </html>

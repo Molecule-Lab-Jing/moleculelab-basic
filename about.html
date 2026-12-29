@@ -59,21 +59,20 @@ button.fb{font:inherit;font-size:14px}
 #edt{width:100%;height:min(440px,58vh);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .x2{border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;line-height:1}
 @media (max-width:760px){header{padding:12px 16px;flex-wrap:wrap;gap:8px 12px}header nav{order:3;flex:0 0 100%;flex-wrap:wrap}main{padding:20px 14px 50px}}
-/* English-only draft: Chinese switch hidden (see ZH_UI in the script) */
-.lang{display:none!important}
 .bkp{margin:8px 0 0}.bkp button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+html[lang=zh-CN] .en{display:none}html:not([lang=zh-CN]) .zh{display:none}
 </style>
 </head>
 <body>
-<header><a href="index.html">MoleculeLab</a><nav id="nav"></nav></header>
+<header><a href="index.html">MoleculeLab</a><nav id="nav"></nav><div class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button></div></header>
 <main>
 <p class="bkp"><button type="button" id="bkb">← Back</button></p>
 
-<h1 style="margin:0 0 6px;font-size:28px">About and methods</h1>
+<div class="en"><h1 style="margin:0 0 6px;font-size:28px">About and methods</h1>
 <p class="note" style="margin:0 0 6px">What this site is, how its numbers are produced, where the data come from, and what it cannot do.</p>
 
 <div class="card"><h3>What MoleculeLab is</h3>
-<p>A chemistry workbench that runs in your browser. There is no server and no account. Structures are drawn and properties are calculated on your own computer with RDKit; lookups go directly from your browser to public databases (PubChem, PubMed, Open Targets, ChEMBL). Molecules you save are kept in this browser only.</p>
+<p>A chemistry workbench that runs in your browser. There is no server and no account. Structures are drawn and properties are calculated on your own computer with RDKit; lookups go directly from your browser to public databases (PubChem and PubMed). Molecules you save are kept in this browser only.</p>
 <p>It is a reference and exploration tool for learning and for first-pass comparison. It is not a replacement for primary literature, a safety data sheet, or professional judgement.</p></div>
 
 <div class="card"><h3>Principles</h3>
@@ -89,78 +88,88 @@ button.fb{font:inherit;font-size:14px}
 <li><b>Molecular Exploration</b>: look up a molecule by name, formula, SMILES, file or by drawing it; 2D and 3D views; computed properties; functional groups; similar molecules from PubChem, re-ranked locally.</li>
 <li><b>Molecular Properties</b>: what each property means, experimental values with their sources where PubChem has them, and related papers from PubMed.</li>
 <li><b>Reactions and Synthesis</b>: a reaction encyclopedia, common reactions and formal rule-based transformations of a molecule, and textbook-style disconnection ideas. It does not predict reaction outcomes or plan routes.</li>
-<li><b>Molecular Screening</b>: from a disease to a protein target, the known active molecules measured against it, structure and property filters, and a comparison with your own candidate. It does not generate molecules, predict activity or propose synthesis routes.</li>
-<li><b>Functional Molecules</b>: a reference of small molecules chemists use as tools, in ten categories: solvents (62, with ICH Q3C classes and limits), catalysts and ligands, reagents, protecting groups, acids, bases and buffers, indicators, fragment-likeness rules and ligand efficiency, covalent warheads, salt counterions, and mutagenic impurity limits from ICH M7. One search box covers every category, and each structure card links to the Molecular Properties and Molecular Exploration pages and can be saved to My Molecules. Some categories are still partial, and every card says where its facts come from.</li>
 <li><b>My Molecules</b>: your saved molecules, with notes, tags, comparison and export.</li></ul></div>
-
-<div class="card"><h3>Basic and Professional modes</h3>
-<p>The switch at the top right of every page chooses how much of the site you see. <b>Basic</b> shows the three core pages (Molecular Exploration, Molecular Properties, Reactions and Synthesis) and My Molecules, with a guided tour for first-time visitors. <b>Professional</b> adds Molecular Screening and Functional Molecules and hides the tour button. The choice is stored in this browser only.</p></div>
 
 <div class="card"><h3>Data sources and licences</h3>
 <div style="overflow-x:auto"><table class="tl"><thead><tr><th>Source</th><th>Used for</th><th>Licence or terms</th></tr></thead><tbody>
 <tr><td><a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubChem</a> (NCBI)</td><td>Names, identifiers, database properties, experimental values, similar molecules</td><td>Records come from many contributors; see PubChem’s data usage policies. PubChem asks scripts to stay under 5 requests per second.</td></tr>
 <tr><td><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a> (NCBI E-utilities)</td><td>Related papers (titles, authors, journals, links)</td><td>NCBI usage guidelines. Abstracts are used only to count term mentions and are not reproduced.</td></tr>
-<tr><td><a href="https://www.ebi.ac.uk/chembl/" target="_blank" rel="noopener">ChEMBL</a> (EMBL-EBI)</td><td>Measured activities, drugs and their mechanisms</td><td>CC BY-SA 3.0: attribution and share-alike. The site does not store ChEMBL data; it queries them live. Cite Zdrazil et al., <i>Nucleic Acids Res</i> 2024;52:D1180–D1192.</td></tr>
-<tr><td><a href="https://platform.opentargets.org" target="_blank" rel="noopener">Open Targets Platform</a></td><td>Disease–target associations</td><td>Platform data CC0 1.0; each source it integrates keeps its own licence. Licences for ChEMBL and Open Targets were checked on the providers’ pages on 2026-12-14.</td></tr>
 <tr><td><a href="https://www.rdkit.org" target="_blank" rel="noopener">RDKit</a> (MinimalLib 2025.03.3)</td><td>Structures, descriptors, fingerprints, substructure matching, reaction transforms</td><td>BSD licence (3-clause), per the project’s repository, checked 2026-12-15. Runs in your browser.</td></tr>
-<tr><td>3Dmol.js 2.0.1, OpenChemLib</td><td>3D viewer, structure editor</td><td>Loaded in your browser. 3Dmol.js is listed as BSD-3-Clause and the OpenChemLib JavaScript port as BSD-3-Clause, checked against their project pages on 2026-12-15. The exact versions loaded here were not compared one by one, and the upstream Java library was not checked. Please cite N. Rego and D. Koes, <i>Bioinformatics</i> 2015, 31, 1322–1324, if you use the 3D viewer in published work.</td></tr>
-<tr><td><a href="https://github.com/epam/ketcher" target="_blank" rel="noopener">Ketcher</a> 3.21.0 (EPAM)</td><td>Structure drawing window on the Molecular Exploration page</td><td>Apache License 2.0. The licence text is kept with the files and Ketcher is used unmodified. It is loaded from this site and runs in your browser. The Molecular Properties and Reactions pages still use OpenChemLib for drawing.</td></tr>
-<tr><td>Lavis and Raines, <i>ACS Chem. Biol.</i> 2008, 3, 142–155 (<a href="https://doi.org/10.1021/cb700248m" target="_blank" rel="noopener">DOI</a>)</td><td>Absorption and emission maxima, extinction coefficients and quantum yields of fluorescent dyes on the Functional Molecules page</td><td>Published review (author manuscript in PubMed Central); numbers cited with their conditions, no text or tables copied</td></tr>
-<tr><td>van Leeuwen, Kamer and Reek, <i>Pure Appl. Chem.</i> 1999, 71, 1443–1452 (<a href="https://doi.org/10.1351/pac199971081443" target="_blank" rel="noopener">DOI</a>)</td><td>Calculated natural bite angles and flexibility ranges of bidentate phosphines on the Functional Molecules page</td><td>Published paper (© IUPAC); numbers cited with the table they come from, no text or tables copied. Values differ between its tables, so the page shows them as ranges</td></tr>
-<tr><td>Ballatore, Huryn and Smith, <i>ChemMedChem</i> 2013, 8, 385–395 (<a href="https://doi.org/10.1002/cmdc.201200585" target="_blank" rel="noopener">DOI</a>)</td><td>Approximate pKa values of carboxylic acid replacements on the Functional Molecules page</td><td>Published review (author manuscript in PubMed Central); values cited from its text, no text or tables copied</td></tr>
-<tr><td>Troup, Fallan and Baud, <i>Explor. Target. Antitumor Ther.</i> 2020, 1, 273–312; Sheyi et al., <i>Pharmaceutics</i> 2022, 14, 396; Balamkundu and Liu, <i>Biomedicines</i> 2023, 11, 3080; Jin et al., <i>Pharmacol. Ther.</i> 2021, 229, 107917</td><td>PROTAC linker motif frequencies, ADC linker classes and the table of approved ADCs on the Functional Molecules page</td><td>Published open-access reviews; numbers and classes cited with the source, no text or figures copied. The approved-drug table stops at December 2020</td></tr>
-<tr><td>Royal Swedish Academy of Sciences, Scientific Background on the Nobel Prize in Chemistry 2021 and Advanced Information on the Nobel Prize in Chemistry 2005</td><td>Organocatalysts and Grubbs metathesis catalysts on the Functional Molecules page</td><td>Published background documents; reactions, years and authors cited, no text or figures copied</td></tr>
-<tr><td>Mu, Gao, Zhang, Kong, Zhang, Ma, Sun and Lv, <i>Research Progress on Deep Eutectic Solvents and Recent Applications</i>, Processes 2023, 11, 1986 (CC BY; the page metadata lists version 3.0) (<a href="https://doi.org/10.3390/pr11071986" target="_blank" rel="noopener">DOI</a>)</td><td>Deep eutectic solvent cards (Solvents) on the Functional Molecules page</td><td>Published review; qualitative statements in our own words, no tables or figures copied</td></tr>
-<tr><td>Raczyńska, Gal and Maria, <i>Strong Bases and beyond: The Prominent Contribution of Neutral Push–Pull Organic Molecules towards Superbases in the Gas Phase</i>, Int. J. Mol. Sci. 2024, 25, 5591 (CC BY; the page metadata lists version 3.0) (<a href="https://doi.org/10.3390/ijms25115591" target="_blank" rel="noopener">DOI</a>)</td><td>Neutral organic superbases cards (acids, bases and buffers) on the Functional Molecules page</td><td>Published review; qualitative statements in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Jin, An, Jeon, Kim, Kang and Choi, <i>Sustainable Approaches for the Protection and Deprotection of Functional Groups</i>, Chem. Eur. J. 2025, 31, e202501387 (CC BY 4.0) (<a href="https://doi.org/10.1002/chem.202501387" target="_blank" rel="noopener">DOI</a>)</td><td>Main removal route of eleven protecting groups on the Functional Molecules page</td><td>Published review; the removal routes were compared with it, and no text, tables or figures were copied</td></tr>
-<tr><td>McAulay, Bilsland and Bon, <i>Reactivity of Covalent Fragments and Their Role in Fragment Based Drug Discovery</i>, Pharmaceuticals 2022, 15, 1366 (CC BY 4.0); Jones, <i>Advances in sulfonyl exchange chemical biology: expanding druggable target space</i>, Chem. Sci. 2025, 16, 10119 (CC BY 3.0); Huang, Han, Xiao and Zhou, <i>Covalent Warheads Targeting Cysteine Residue</i>, Molecules 2022, 27, 7728 (CC BY) (<a href="https://doi.org/10.3390/ph15111366" target="_blank" rel="noopener">DOI, McAulay et al.</a> <a href="https://doi.org/10.1039/d5sc02647d" target="_blank" rel="noopener">DOI, Jones</a>)</td><td>Chloroacetamide and sulfonyl fluoride cards on the Functional Molecules page, and the wording of the vinyl sulfonamide, alkynamide and boronic acid cards</td><td>Published reviews; qualitative statements in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Gabko, Kalník and Bella, <i>Oxetanes: formation, reactivity and total syntheses of natural products</i>, Beilstein J. Org. Chem. 2025, 21, 1324–1373 (CC BY 4.0 as stated by the journal) (<a href="https://doi.org/10.3762/bjoc.21.101" target="_blank" rel="noopener">DOI</a>)</td><td>Oxetane card (carbonyl and gem-dimethyl replacements) on the Functional Molecules page</td><td>Published review; qualitative statements in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Quintavalla, Carboni and Lombardo, <i>Recent Advances in Asymmetric Synthesis of Pyrrolidine-Based Organocatalysts and Their Application: A 15-Year Update</i>, Molecules 2023, 28, 2234 (CC BY 4.0) (<a href="https://doi.org/10.3390/molecules28052234" target="_blank" rel="noopener">DOI</a>)</td><td>Prolinamide card (organocatalysts) and the note on C-2 hydrogen-bond donors</td><td>Published review; qualitative statements paraphrased closely and credited here (CC BY 4.0); no numbers, tables or figures taken</td></tr>
-<tr><td>Caballero-García and Goodman, <i>N-Triflylphosphoramides: highly acidic catalysts for asymmetric transformations</i>, Royal Society of Chemistry 2021, article d1ob01708j (CC BY 3.0) (<a href="https://doi.org/10.1039/d1ob01708j" target="_blank" rel="noopener">DOI</a>)</td><td>Chiral Brønsted acid catalyst families on the Functional Molecules page</td><td>Published review; family names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Flecken and Hanf, <i>Eur. J. Inorg. Chem.</i> 2026, e202500564 (Creative Commons Attribution) (<a href="https://doi.org/10.1002/ejic.202500564" target="_blank" rel="noopener">DOI</a>)</td><td>Air-stable nickel(0) precatalyst families on the Functional Molecules page</td><td>Published review; family names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Zhang and Meggers, <i>Chem. Soc. Rev.</i> 2025, article d4cs01043d (CC BY 3.0) (<a href="https://doi.org/10.1039/d4cs01043d" target="_blank" rel="noopener">DOI</a>)</td><td>Chiral-at-metal catalyst classes on the Functional Molecules page</td><td>Published review; class names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Rojo, Riera and Verdaguer, <i>Coord. Chem. Rev.</i> 2023, 489, 215192 (CC BY 4.0) (<a href="https://doi.org/10.1016/j.ccr.2023.215192" target="_blank" rel="noopener">DOI</a>)</td><td>P-stereogenic phosphine ligand families on the Functional Molecules page</td><td>Published review; ligand names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Firsan, Sivakumar and Colacot, <i>Chem. Rev.</i> 2022, 122, 16983–17027 (CC BY 4.0) (<a href="https://doi.org/10.1021/acs.chemrev.2c00204" target="_blank" rel="noopener">DOI</a>)</td><td>Palladium precatalyst families on the Functional Molecules page</td><td>Published review; family names and short qualitative descriptions in our own words, no numbers, text, tables or figures copied</td></tr>
-<tr><td>Rahman et al., <i>Chem. Sci.</i> 2023, 14, 5141–5147 (CC BY 3.0); a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7241961/" target="_blank" rel="noopener">PMC7241961</a>); a review in <i>Catalysts</i> 2021, 11, 972</td><td>N-heterocyclic carbene ligands on the Functional Molecules page</td><td>Published papers; four buried-volume values and one electronic parameter quoted with their complexes, no text, tables or figures copied</td></tr>
-<tr><td>Dunkel, <i>Encyclopedia</i> 2022, 2(3), 1225–1236 (CC BY 4.0); Shrestha et al., <i>J. Am. Chem. Soc.</i> 2023, 145, 17497–17514; a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6920508/" target="_blank" rel="noopener">PMC6920508</a>)</td><td>Photoremovable protecting groups on the Functional Molecules page</td><td>Published papers; findings cited in short and qualitative only, no text, tables or figures copied</td></tr>
-<tr><td>Marcon, Haag and König, <i>Beilstein J. Org. Chem.</i> 2025, 21, 1808–1853 (open access), and a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10180172/" target="_blank" rel="noopener">PMC10180172</a>)</td><td>Photoswitches on the Functional Molecules page</td><td>Published papers; findings cited in short and qualitative only, no text, tables or figures copied</td></tr>
-<tr><td>Venrooij, de Bondt and Bonger, <i>Top. Curr. Chem.</i> 2024, 382, 24 (CC BY 4.0), and a review in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8291219/" target="_blank" rel="noopener">PMC8291219</a>)</td><td>Bioorthogonal reactions on the Functional Molecules page</td><td>Published papers; findings cited in short, two example rate constants quoted with their conditions, no text, tables or figures copied</td></tr>
-<tr><td>Review of amide bond bioisosteres, <i>J. Med. Chem.</i> 2020, 63, 12290–12358 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7666045/" target="_blank" rel="noopener">PMC7666045</a>, author manuscript)</td><td>Amide replacements on the Functional Molecules page</td><td>Published paper; only qualitative statements from its summary table, no text, tables or figures copied</td></tr>
-<tr><td>Stepan et al., <i>J. Med. Chem.</i> 2012, 55, 3414–3424, and open-access reviews in PubMed Central (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10301682/" target="_blank" rel="noopener">PMC10301682</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8152580/" target="_blank" rel="noopener">PMC8152580</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9756297/" target="_blank" rel="noopener">PMC9756297</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9396667/" target="_blank" rel="noopener">PMC9396667</a>)</td><td>Phenyl ring replacements, and palladium precatalyst classes on the Functional Molecules page</td><td>Published papers; findings cited in short, no text, tables or figures copied</td></tr>
-<tr><td>Chem. Soc. Rev. 2021, 50, 9794–9816 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8410685/" target="_blank" rel="noopener">PMC8410685</a>, review of fluorescent kinase inhibitor probes: its Table 1 gives Cy3, Cy5 and Cy7 values); Wikipedia pages Cyanine and Cy5; supplier pages from AAT Bioquest, Stratech and Eurofins Genomics (not split by compound here)</td><td>Cyanine dyes (Cy3, Cy5, Cy7 types) on the Functional Molecules page</td><td>Values shown as ranges with a note that sources disagree; no text, tables or figures copied. Wikipedia text is CC BY-SA</td></tr>
-<tr><td>Wikipedia page Black Hole Quencher 1; supplier pages from AAT Bioquest, Stratech and Eurofins Genomics (not split by compound here)</td><td>Dark quenchers on the Functional Molecules page</td><td>Absorption range and use paraphrased; no text, tables or figures copied. Wikipedia text is CC BY-SA</td></tr>
-<tr><td>FDA guidances: <i>Recommended Acceptable Intake Limits for Nitrosamine Drug Substance-Related Impurities (NDSRIs)</i> (August 2023) and <i>Control of Nitrosamine Impurities in Human Drugs</i> (Revision 2, September 2024); ICH M7 nitrosamine addendum work plan (July 2026); MHRA nitrosamines page</td><td>Nitrosamine acceptable intakes on the Functional Molecules page</td><td>US government documents and public pages; limits stated with the source and date, no text or tables copied</td></tr>
-<tr><td><i>Sensors</i> 2016, 16, 1488; <i>Materials</i> 2021, 14, 3019; <i>PLoS ONE</i> 2013, 8, e67902; <i>BioEssays</i> 2012, 34, 341 (tables in PubMed Central)</td><td>Fluorescent proteins table on the Functional Molecules page</td><td>Only values that agree between at least two tables; no text or tables copied</td></tr>
-<tr><td><a href="https://ema.europa.eu/documents/regulatory-procedural-guideline/ich-guideline-q3c-r8-impurities-guideline-residual-solvents-step-5_en.pdf" target="_blank" rel="noopener">ICH Q3C residual solvents guideline</a> (values read from R8, as published by EMA; R9 is current)</td><td>Solvent classes, permitted daily exposures and limits on the Functional Molecules page</td><td>Published guideline text; the lists were read from the text and should be checked against the current version before regulatory use</td></tr>
-<tr><td>Huuskonen solubility set (as distributed with RDKit)</td><td>Training and testing the aqueous solubility model (1025 and 257 compounds)</td><td>Huuskonen, <i>J. Chem. Inf. Comput. Sci.</i> 2000, 40, 773. RDKit’s data notes say the files come from the Huuskonen dataset and give no separate terms for the data itself. Whether the data may be reused commercially has not been established.</td></tr>
-<tr><td><a href="https://www.pmda.go.jp/files/000252107.pdf" target="_blank" rel="noopener">ICH M7(R2)</a> and its addendum</td><td>Mutagenic impurity classes, default limit and the compound-specific limits on the Functional Molecules page</td><td>ICH’s notice allows reproduction and incorporation into other works if ICH’s copyright is acknowledged. The text was read from two official copies (PMDA and FDA) and the numbers agreed. Check the current ICH text before regulatory use.</td></tr>
-<tr><td>Kirsch et al., <i>Molecules</i> 2019, 24, 4309 (<a href="https://doi.org/10.3390/molecules24234309" target="_blank" rel="noopener">DOI</a>)</td><td>Rule of Three limits, ligand efficiency formulas and fragment strategies</td><td>Open access, CC BY 4.0.</td></tr>
-<tr><td>Lipinski et al., <i>Adv Drug Deliv Rev</i> 2001, 46, 3 (<a href="https://doi.org/10.1016/s0169-409x(00)00129-0" target="_blank" rel="noopener">DOI</a>); Veber et al., <i>J Med Chem</i> 2002, 45, 2615 (<a href="https://doi.org/10.1021/jm020017n" target="_blank" rel="noopener">DOI</a>); Congreve et al., <i>Drug Discov Today</i> 2003, 8, 876 (<a href="https://doi.org/10.1016/s1359-6446(03)02831-9" target="_blank" rel="noopener">DOI</a>); Wager et al., <i>ACS Chem Neurosci</i> 2010, 1, 435 (<a href="https://doi.org/10.1021/cn100008c" target="_blank" rel="noopener">DOI</a>)</td><td>Property limits offered by the screening guide on the Molecular Screening page</td><td>Only the numerical limits are used, each shown next to its citation. The titles and abstracts were checked in PubMed; the rule-of-three numbers were checked against a review that quotes the original. No text or tables copied.</td></tr>
-<tr><td>Gupta et al., <i>Molecules</i> 2018, 23, 1719 (<a href="https://doi.org/10.3390/molecules23071719" target="_blank" rel="noopener">DOI</a>)</td><td>Names and qualitative notes on salt counterions</td><td>Open access, CC BY 4.0. No numbers from other salt surveys are reproduced.</td></tr>
-<tr><td>Reference tables and reviews on the Functional Molecules page</td><td>pKa values, indicator ranges, phosphine cone angles, covalent warhead classes, reagent safety notes</td><td>Each category lists its sources under “Sources and methods”. Values are facts taken from published tables and reviews. Several come through teaching sites, and their reuse terms have not been checked. Cards marked “Reference check pending” are summaries from standard knowledge that still need checking against a textbook.</td></tr>
+<tr><td>3Dmol.js 2.0.1</td><td>3D viewer</td><td>Loaded in your browser. 3Dmol.js is listed as BSD-3-Clause, checked against its project page on 2026-12-15. The exact version loaded here was not compared. Please cite N. Rego and D. Koes, <i>Bioinformatics</i> 2015, 31, 1322–1324, if you use the 3D viewer in published work.</td></tr>
+<tr><td><a href="https://github.com/epam/ketcher" target="_blank" rel="noopener">Ketcher</a> 3.21.0 (EPAM)</td><td>Structure drawing window (Molecular Exploration, Molecular Properties, Reactions and Synthesis, and the home page)</td><td>Apache License 2.0. The licence text is kept with the files and Ketcher is used unmodified. It is loaded from this site and runs in your browser.</td></tr>
+<tr><td>AqSolDB (Sorkun, Khetan and Er, <i>Sci. Data</i> 2019, 6, 143; Harvard Dataverse)</td><td>Training and testing the aqueous solubility model (7,828 molecules after filtering; 6,241 for training)</td><td>Released under CC0 1.0 on Harvard Dataverse. It merges nine public solubility datasets; each original dataset’s own terms were not checked one by one. The model and its test results are described on the Molecular Properties page.</td></tr>
 <tr><td>Klein, <i>Organic Chemistry</i>, 3rd edition</td><td>Chapter and page references for reaction overviews</td><td>Reference only. The overview text on the site is written for this project, not copied from the book.</td></tr>
 </tbody></table></div>
 <p class="note">Check each provider’s terms before reusing data from this site elsewhere.</p></div>
 
 <div class="card"><h3>Known limitations</h3>
 <ul>
-<li>On the Functional Molecules page, cards marked “Reference check pending” are summaries from standard knowledge that have not yet been checked page by page against a textbook. The mutagenic impurity limits follow ICH M7(R2) and may be revised.</li>
 <li>Computed properties (RDKit) are estimates from structure. They are not measurements and can differ from database values.</li>
 <li>Reaction overviews are drafts checked against the textbook by script, not yet reviewed by an expert; about 45 reaction entries are not covered by the textbook used.</li>
 <li>Formal transformations are generic rules without stereochemistry; they show what a rule gives, not what will happen in a flask.</li>
 <li>Ranking papers by how often a name appears in the title and abstract is a heuristic. It can favour papers that merely mention a term.</li>
-<li>Potency values in the design page come from many papers with different assays and are not strictly comparable. Some are data-entry errors; read the source.</li>
-<li>Similarity and property filters describe structure. They say nothing certain about activity, safety or efficacy.</li></ul></div>
 
 <div class="card"><h3>About the project</h3>
 <p>MoleculeLab is an independent project that is still being built. © 2026 MoleculeLab. All rights reserved. You are welcome to use the site, but its code and content may not be copied, modified or redistributed without permission. Third-party libraries and data keep their own licences, listed above. See also the <a href="terms.html">terms of use</a>.</p>
 <p class="note">Do not use this site for clinical, safety or regulatory decisions.</p></div>
+</div>
+<div class="zh"><h1 style="margin:0 0 6px;font-size:28px">关于与方法</h1>
+<p class="note" style="margin:0 0 6px">这个网站是什么、它的数值是怎么得出的、数据从哪里来，以及它做不到什么。本页中文为方便阅读的译文，如有出入，以英文原文为准。</p>
+
+<div class="card"><h3>MoleculeLab 是什么</h3>
+<p>一个在你的浏览器里运行的化学工作台。没有服务器，也不需要账号。结构的绘制和性质的计算都在你自己的电脑上用 RDKit 完成；查询由你的浏览器直接发往公共数据库（PubChem 和 PubMed）。你保存的分子只保存在这个浏览器里。</p>
+<p>它是供学习和初步比较用的参考与探索工具，不能替代原始文献、安全数据表或专业判断。</p></div>
+
+<div class="card"><h3>原则</h3>
+<ul>
+<li>每个数字或陈述都附有来源和方法，方便你核对。</li>
+<li>分子式并不能确定唯一的结构。当一个分子式对应多个分子时，本站会请你选择。</li>
+<li>如果某个性质不适用（例如盐、无机化合物或金属的 logP），本站会显示“不适用”，而不是给出数字。</li>
+<li>3D 视图是计算得到的构象，不是实验测得的结构。</li>
+<li>不编造任何数值。数据缺失时，本站会如实说明。除非有经过验证的模型作为依据，本站的任何内容都不会被称为“AI 预测”。目前唯一的模型估计是水溶解度，显示在分子性质页，并附有它在留出数据上的误差。</li></ul></div>
+
+<div class="card"><h3>各个页面</h3>
+<ul>
+<li><b>分子探索</b>：按名称、分子式、SMILES、文件或手绘查找分子；2D 和 3D 视图；计算性质；官能团；来自 PubChem、在本地重新排序的相似分子。</li>
+<li><b>分子性质</b>：每个性质的含义，PubChem 有的话附带实验值及其来源，以及来自 PubMed 的相关论文。</li>
+<li><b>反应与合成</b>：反应百科、常见反应和针对某个分子的形式化规则转换，以及教科书式的切断思路。它不预测反应结果，也不设计合成路线。</li>
+<li><b>我的分子库</b>：你保存的分子，附备注、标签、比较和导出。</li></ul></div>
+
+<div class="card"><h3>数据来源与许可</h3>
+<div style="overflow-x:auto"><table class="tl"><thead><tr><th>来源</th><th>用于</th><th>许可或条款</th></tr></thead><tbody>
+<tr><td><a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubChem</a>（NCBI）</td><td>名称、标识符、数据库性质、实验值、相似分子</td><td>记录来自许多贡献者，请参阅 PubChem 的数据使用政策。PubChem 要求脚本每秒请求不超过 5 次。</td></tr>
+<tr><td><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a>（NCBI E-utilities）</td><td>相关论文（标题、作者、期刊、链接）</td><td>NCBI 使用指南。摘要只用于统计词语出现的次数，不会转载。</td></tr>
+<tr><td><a href="https://www.rdkit.org" target="_blank" rel="noopener">RDKit</a>（MinimalLib 2025.03.3）</td><td>结构、描述符、指纹、子结构匹配、反应转换</td><td>BSD 许可（3 条款），依据项目仓库，2026-12-15 核对。在你的浏览器中运行。</td></tr>
+<tr><td>3Dmol.js 2.0.1</td><td>3D 查看器</td><td>在你的浏览器中加载。3Dmol.js 标注为 BSD-3-Clause，已于 2026-12-15 对照其项目页面核对。这里加载的确切版本没有比对。如果在发表的工作中使用 3D 查看器，请引用 N. Rego 和 D. Koes，<i>Bioinformatics</i> 2015, 31, 1322–1324。</td></tr>
+<tr><td><a href="https://github.com/epam/ketcher" target="_blank" rel="noopener">Ketcher</a> 3.21.0（EPAM）</td><td>结构绘制窗口（分子探索、分子性质、反应与合成，以及首页）</td><td>Apache License 2.0。许可文本随文件一起保留，Ketcher 未经修改。它从本站加载，在你的浏览器中运行。</td></tr>
+<tr><td>AqSolDB（Sorkun、Khetan 和 Er，<i>Sci. Data</i> 2019, 6, 143；Harvard Dataverse）</td><td>训练和测试水溶解度模型（筛选后 7,828 个分子，其中 6,241 个用于训练）</td><td>在 Harvard Dataverse 上以 CC0 1.0 发布。它合并了九个公开的溶解度数据集；其中每个原始数据集各自的条款没有逐一核对。模型及其测试结果见分子性质页。</td></tr>
+<tr><td>Klein，<i>Organic Chemistry</i>，第 3 版</td><td>反应概述的章节和页码参考</td><td>仅作参考。本站上的概述文字是为本项目撰写的，不是从书中复制的。</td></tr>
+</tbody></table></div>
+<p class="note">在其他地方再使用本站的数据之前，请先查看各提供方的条款。</p></div>
+
+<div class="card"><h3>已知局限</h3>
+<ul>
+<li>计算性质（RDKit）是由结构得出的估计值。它们不是测量值，可能与数据库的数值不同。</li>
+<li>反应概述是草稿，用脚本对照教科书检查过，尚未经专家审阅；约 45 个反应条目不在所用教科书的覆盖范围内。</li>
+<li>形式化转换是不带立体化学的通用规则；它们显示的是规则给出的结果，而不是烧瓶里会发生什么。</li>
+<li>按名称在标题和摘要中出现的频率给论文排序只是一种启发式方法，可能偏向那些只是提到某个词的论文。</li>
+
+<div class="card"><h3>关于本项目</h3>
+<p>MoleculeLab 是一个仍在建设中的独立项目。© 2026 MoleculeLab。保留所有权利。欢迎使用本站，但未经许可，其代码和内容不得复制、修改或再分发。第三方的库和数据保留各自的许可，列在上面。另请参阅<a href="terms.html">使用条款</a>。</p>
+<p class="note">请勿将本站用于临床、安全或监管方面的决定。</p></div>
+</div>
 </main>
 <script>
 (function(){var N=[['explorer.html','Molecular Exploration'],['property.html','Molecular Properties'],['reaction.html','Reactions &amp; Synthesis'],['design.html','Molecular Screening'],['functional.html','Functional Molecules'],['library.html','My Molecules']];
-document.getElementById('nav').innerHTML=N.map(function(n){return !n[0]?'<i title="Coming soon">'+n[1]+'</i>':'<a href="'+n[0]+'">'+n[1]+'</a>'}).join('')})();
+var Zn=['分子探索','分子性质','反应与合成','分子筛选','功能分子','我的分子库'],zhl=false;try{zhl=(localStorage.getItem('ml-lang')||(/^zh/i.test(navigator.language)?'zh':'en'))==='zh'}catch(e){}
+document.getElementById('nav').innerHTML=N.map(function(n,i){var nm=zhl?Zn[i]:n[1];return !n[0]?'<i>'+nm+'</i>':'<a href="'+n[0]+'">'+nm+'</a>'}).join('')})();
 </script>
 <script>(function(){var b=document.getElementById('bkb');if(b)b.onclick=function(){if(history.length>1)history.back();else location.href='index.html'}})()</script>
+<script>(function(){var lang='en';try{lang=localStorage.getItem('ml-lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){}
+var zh=lang==='zh';document.documentElement.lang=zh?'zh-CN':'en';
+document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+if(zh){document.title='关于与方法 · MoleculeLab';var b=document.getElementById('bkb');if(b)b.textContent='← 返回';var t=document.getElementById('totop');if(t){t.setAttribute('aria-label','回到顶部');t.title='回到顶部'}}
+document.addEventListener('click',function(e){var b=e.target.closest('.lang [data-l]');if(b){try{localStorage.setItem('ml-lang',b.dataset.l)}catch(x){}location.reload()}})})();</script>
 <script src="site.js"></script>
 </body>
 </html>
