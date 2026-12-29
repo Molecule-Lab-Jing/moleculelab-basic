@@ -209,7 +209,7 @@
   else if (n0 != null) {
     if (S[n0] && S[n0].p === page()) go(n0); else set(null);
   } else if (page() === 'index.html') {
-    var seen = false; try { seen = localStorage.getItem(SEEN) === '1'; } catch (e) {}
+    var seen = false; try { seen = sessionStorage.getItem('ml-tour-auto') === '1'; sessionStorage.setItem('ml-tour-auto', '1'); } catch (e) {}
     if (!seen) go(0);
   }
 
@@ -269,7 +269,7 @@
   function init() {
     if (document.getElementById('mlfb-b')) return;
     var st = document.createElement('style');
-    st.textContent = '.mlfb-b{position:fixed;right:14px;bottom:14px;z-index:900;border:1px solid var(--line,#d0d5dd);background:var(--panel,#fff);color:var(--ink,#101828);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.12)}' +
+    st.textContent = '.mlfb-b{position:fixed;right:0;bottom:14px;z-index:900;border:1px solid var(--line,#d0d5dd);border-right:0;background:var(--panel,#fff);color:var(--ink,#101828);border-radius:10px 0 0 10px;padding:12px 7px;writing-mode:vertical-rl;font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.12)}#totop{bottom:max(25vh,120px)!important}' +
       '.mlfb-p{position:fixed;right:14px;bottom:14px;z-index:901;width:min(340px,calc(100vw - 28px));background:var(--panel,#fff);color:var(--ink,#101828);border:1px solid var(--line,#d0d5dd);border-radius:14px;padding:14px;box-shadow:0 6px 24px rgba(16,24,40,.2);font-size:14px}' +
       '.mlfb-p h4{margin:0 0 8px;font-size:15px}.mlfb-p textarea,.mlfb-p input{width:100%;box-sizing:border-box;border:1px solid var(--line,#d0d5dd);border-radius:8px;padding:8px;font:inherit;font-size:14px;background:transparent;color:inherit;margin:0 0 8px}.mlfb-p textarea{height:110px;resize:vertical}' +
       '.mlfb-r{display:flex;gap:8px;align-items:center;justify-content:flex-end}.mlfb-r button{border:1px solid var(--line,#d0d5dd);background:var(--panel,#fff);color:inherit;border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.mlfb-r button.go{background:var(--acc,#2340ff);color:#fff;border-color:var(--acc,#2340ff)}.mlfb-r button:disabled{opacity:.6;cursor:default}' +
